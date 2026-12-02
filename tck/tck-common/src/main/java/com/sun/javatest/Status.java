@@ -89,15 +89,16 @@ public class Status {
     public static Status parse(String s) {
         try {
             return new Status(Status.decode(s));
-        }
-        catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException e) {
             return null;
         }
     }
 
     private Status(String s) {
         for (int t = 0; t < texts.length; ++t) {
-            if (!s.startsWith(texts[t])) continue;
+            if (!s.startsWith(texts[t])) {
+                continue;
+            }
             int l = texts[t].length();
             String r = l < s.length() ? (s.charAt(l) == ' ' ? s.substring(l + 1) : s.substring(l)) : "";
             this.type = t;
@@ -165,7 +166,9 @@ public class Status {
         for (int i = 0; i < msg.length(); ++i) {
             char ch = msg.charAt(i);
             if (Character.isWhitespace(ch)) {
-                if (sb.length() <= 0) continue;
+                if (sb.length() <= 0) {
+                    continue;
+                }
                 needWhite = true;
                 continue;
             }
@@ -188,7 +191,9 @@ public class Status {
         }
         boolean isAscii = true;
         for (int i = 0; i < str.length(); ++i) {
-            if (Status.isPrintable(str.charAt(i))) continue;
+            if (Status.isPrintable(str.charAt(i))) {
+                continue;
+            }
             isAscii = false;
             break;
         }
@@ -232,6 +237,6 @@ public class Status {
     }
 
     private static final char decodeChar(String s) {
-        return (char)Integer.parseInt(s, 16);
+        return (char) Integer.parseInt(s, 16);
     }
 }

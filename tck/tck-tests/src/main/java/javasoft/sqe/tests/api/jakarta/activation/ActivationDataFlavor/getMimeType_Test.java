@@ -16,18 +16,16 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.ActivationDataFlavor;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.jupiter.api.Test;
-
-import com.sun.javatest.Status;
-
 import jakarta.activation.ActivationDataFlavor;
 
+import com.sun.javatest.Status;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 /**
- * Create a ActivationDataFlavor object with mimeType. Then call
- * getMimeType() api, if it returns the expected string value
- * then this testcase passes otherwise it fails.
+ * Create a ActivationDataFlavor object with mimeType. Then call getMimeType() api, if it returns the expected string
+ * value then this testcase passes otherwise it fails.
  */
 
 public class getMimeType_Test {
@@ -39,15 +37,16 @@ public class getMimeType_Test {
     }
 
     // Tests for equals:
-    private Status testGetMimeType()
-    {
-	String mimeType = "text/plain";
+    private Status testGetMimeType() {
+        String mimeType = "text/plain";
 
-	ActivationDataFlavor adf = new ActivationDataFlavor(mimeType,"My DataFlavor");
+        ActivationDataFlavor adf = new ActivationDataFlavor(mimeType, "My DataFlavor");
 
-	if(adf.getMimeType().equals(mimeType))		// API TEST
-	    return Status.passed("getMimeType() test succeeded");
-	else
-	    return Status.failed("getMimeType() test failed: "+ adf.getMimeType() +" != "+ mimeType);
+        if (adf.getMimeType().equals(mimeType))        // API TEST
+        {
+            return Status.passed("getMimeType() test succeeded");
+        } else {
+            return Status.failed("getMimeType() test failed: " + adf.getMimeType() + " != " + mimeType);
+        }
     }
 }

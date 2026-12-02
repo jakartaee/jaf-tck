@@ -16,24 +16,23 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.MimetypesFileTypeMap;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import jakarta.activation.MimetypesFileTypeMap;
 
 import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.file.Files;
 
+import com.sun.javatest.Status;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import com.sun.javatest.Status;
-
-import jakarta.activation.MimetypesFileTypeMap;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * This class tests that resource files are loaded as expected. <p>
- * api2test: public String[] getNativeCommands(String) <p>
- *
+ * This class tests that resource files are loaded as expected. <p> api2test: public String[] getNativeCommands(String)
+ * <p>
+ * <p>
  * how2test: Create a MimetypesFileTypeMap
  */
 
@@ -46,76 +45,73 @@ public class loadFromLib_Test {
     private static final String entry = mimeType + " " + ext;
 
     @Test
-    public void loadFromLibTest()
-    {
+    public void loadFromLibTest() {
         Status s = run();
         assertEquals(Status.PASSED, s.getType(), "Status " + s);
     }
 
     /**
-     * We don't expect to be able to write into java.home so
-     * create a fake java.home and point the System property
-     * to it.
+     * We don't expect to be able to write into java.home so create a fake java.home and point the System property to
+     * it.
      */
     @BeforeEach
-    public void init()
-    {
-	try {
-	    File home = File.createTempFile("javahome", "conf");
-	    home.delete();	// delete the temp file
-	    home.mkdir();	// reuse the name for a directory
-	    home.deleteOnExit();
-	    File realhome = new File(System.getProperty("java.home"));
-	    File realmod = new File(new File(realhome, "lib"), "modules");
-	    System.setProperty("java.home", home.getPath());
-	    File lib = new File(home, "lib");
-	    lib.mkdir();
-	    lib.deleteOnExit();
+    public void init() {
+        try {
+            File home = File.createTempFile("javahome", "conf");
+            home.delete();    // delete the temp file
+            home.mkdir();    // reuse the name for a directory
+            home.deleteOnExit();
+            File realhome = new File(System.getProperty("java.home"));
+            File realmod = new File(new File(realhome, "lib"), "modules");
+            System.setProperty("java.home", home.getPath());
+            File lib = new File(home, "lib");
+            lib.mkdir();
+            lib.deleteOnExit();
 
-	    // Linux needs the <java.home>/lib/modules file so create a
-	    // symlink to the original.
-	    File mod = new File(lib, "modules");
-	    mod.deleteOnExit();
-	    try {
-		Files.createSymbolicLink(mod.toPath(), realmod.toPath());
-	    } catch (IOException|UnsupportedOperationException ex) {
-		System.out.printf("Can't create symbolic link (%s -> %s), " +
-			"skipping test", mod, realmod);
-		skip = true;
-		return;
-	    }
+            // Linux needs the <java.home>/lib/modules file so create a
+            // symlink to the original.
+            File mod = new File(lib, "modules");
+            mod.deleteOnExit();
+            try {
+                Files.createSymbolicLink(mod.toPath(), realmod.toPath());
+            } catch (IOException | UnsupportedOperationException ex) {
+                System.out.printf("Can't create symbolic link (%s -> %s), " +
+                        "skipping test", mod, realmod);
+                skip = true;
+                return;
+            }
 
-	    File mimetypes = new File(lib, "mime.types");
-	    mimetypes.deleteOnExit();
-	    PrintWriter pw = new PrintWriter(mimetypes);
-	    pw.println(entry);
-	    pw.close();
-	} catch (IOException ioex) {
-	    throw new IllegalStateException(ioex.toString());
-	}
+            File mimetypes = new File(lib, "mime.types");
+            mimetypes.deleteOnExit();
+            PrintWriter pw = new PrintWriter(mimetypes);
+            pw.println(entry);
+            pw.close();
+        } catch (IOException ioex) {
+            throw new IllegalStateException(ioex.toString());
+        }
     }
 
-    public Status run()
-    {
-	if (skip)
-	    return Status.passed("loadFromLib skipped");
+    public Status run() {
+        if (skip) {
+            return Status.passed("loadFromLib skipped");
+        }
         try {
-          // BEGIN UNIT TEST 1:
+            // BEGIN UNIT TEST 1:
 
-	     // Get MimetypesFileTypeMap object
-	     MimetypesFileTypeMap mt = new MimetypesFileTypeMap();
+            // Get MimetypesFileTypeMap object
+            MimetypesFileTypeMap mt = new MimetypesFileTypeMap();
 
-	     String ct = mt.getContentType("test." + ext);
+            String ct = mt.getContentType("test." + ext);
 
-             if (ct != null && ct.equals(mimeType)) {
-		return Status.passed("loadFromLib passed");
-             } else {
-		return Status.failed("loadFromLib FAILED");
-             }
-          // END UNIT TEST 1:
+            if (ct != null && ct.equals(mimeType)) {
+                return Status.passed("loadFromLib passed");
+            } else {
+                return Status.failed("loadFromLib FAILED");
+            }
+            // END UNIT TEST 1:
 
-        } catch ( Exception e ) {
-	    return Status.failed("loadFromLib FAILED with exception " + e);
+        } catch (Exception e) {
+            return Status.failed("loadFromLib FAILED with exception " + e);
         }
     }
 }

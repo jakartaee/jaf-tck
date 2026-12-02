@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,73 +17,69 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.MimeType;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.jupiter.api.Test;
-
-import com.sun.javatest.Status;
-
 import jakarta.activation.MimeType;
 
+import com.sun.javatest.Status;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 /**
- * Create MimeType instances, using various constructors, if these
- * operations are successfull, then this test passes, otherwise
- * it fails.
+ * Create MimeType instances, using various constructors, if these operations are successfull, then this test passes,
+ * otherwise it fails.
  */
 
-public class MimeType_Test
-{
+public class MimeType_Test {
 
-@Test
-public void testMimeTypeTest1()
-{
-    Status s = mimeTypeTest1();
-    assertEquals(Status.PASSED, s.getType(), "Status " + s);
-}
+    @Test
+    public void testMimeTypeTest1() {
+        Status s = mimeTypeTest1();
+        assertEquals(Status.PASSED, s.getType(), "Status " + s);
+    }
 
-public Status	mimeTypeTest1()
-{	
-	try {
-		MimeType ojbmt1 =  new MimeType();	// API TEST
-
-		if( ojbmt1 == null )
-		    return Status.failed("Failed: to create MimeType object using default constructor");
-	}catch(Exception ex) {
-		return Status.failed("MimeType() threw " + ex.toString());
-	}
-
+    public Status mimeTypeTest1() {
         try {
-                MimeType ojbmt2 =  new MimeType("text/plain");       // API TEST
+            MimeType ojbmt1 = new MimeType();    // API TEST
 
-                if( ojbmt2 == null )
-                    return Status.failed("Failed: to create MimeType object using constructor");
-        }catch(Exception ex) {
-                return Status.failed("MimeType(string) threw " + ex.toString());
+            if (ojbmt1 == null) {
+                return Status.failed("Failed: to create MimeType object using default constructor");
+            }
+        } catch (Exception ex) {
+            return Status.failed("MimeType() threw " + ex.toString());
         }
 
-	return Status.passed("MimeType(void | String) test succeeded");
-}
+        try {
+            MimeType ojbmt2 = new MimeType("text/plain");       // API TEST
 
-@Test
-public void testMimeTypeTest2()
-{
-    Status s = mimeTypeTest2();
-    assertEquals(Status.PASSED, s.getType(), "Status " + s);
-}
+            if (ojbmt2 == null) {
+                return Status.failed("Failed: to create MimeType object using constructor");
+            }
+        } catch (Exception ex) {
+            return Status.failed("MimeType(string) threw " + ex.toString());
+        }
 
-public Status mimeTypeTest2()
-{
-	try {
-		MimeType objmt = new MimeType("text", "html");		// API TEST
+        return Status.passed("MimeType(void | String) test succeeded");
+    }
 
-                if( objmt == null )
-                    return Status.failed("Failed: to create MimeType object using constructor");
+    @Test
+    public void testMimeTypeTest2() {
+        Status s = mimeTypeTest2();
+        assertEquals(Status.PASSED, s.getType(), "Status " + s);
+    }
 
-	} catch (Exception ex) {
-		return Status.failed("MimeType(string, string) threw " + ex.toString());
-	}
+    public Status mimeTypeTest2() {
+        try {
+            MimeType objmt = new MimeType("text", "html");        // API TEST
 
-	return Status.passed("MimeType(String,String) test succeeded");
-}
+            if (objmt == null) {
+                return Status.failed("Failed: to create MimeType object using constructor");
+            }
+
+        } catch (Exception ex) {
+            return Status.failed("MimeType(string, string) threw " + ex.toString());
+        }
+
+        return Status.passed("MimeType(String,String) test succeeded");
+    }
 
 }

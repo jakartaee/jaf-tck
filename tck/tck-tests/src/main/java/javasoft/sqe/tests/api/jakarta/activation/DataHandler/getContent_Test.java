@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,46 +17,44 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.DataHandler;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.jupiter.api.Test;
+import jakarta.activation.DataHandler;
 
 import com.sun.javatest.Status;
-
-import jakarta.activation.DataHandler;
 import javasoft.sqe.tests.api.jakarta.activation.TestClasses.TestCommandObject;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Create a DataHandler object then use it to call getContent() api,
- * if this method returns non-null Object then this testcase passes.
+ * Create a DataHandler object then use it to call getContent() api, if this method returns non-null Object then this
+ * testcase passes.
  */
 
-public class getContent_Test
-{
+public class getContent_Test {
     @Test
-    public void run()
-    {
+    public void run() {
         Status s = test();
         assertEquals(Status.PASSED, s.getType(), "Status " + s);
     }
 
-	public Status test()
-	{
-		try {
-			// create a DataHandler object
-			DataHandler dhl = new DataHandler(new TestCommandObject(), "foo/goo");
+    public Status test() {
+        try {
+            // create a DataHandler object
+            DataHandler dhl = new DataHandler(new TestCommandObject(), "foo/goo");
 
-                	if( dhl == null )
-                    		return Status.failed("DataHandler() failed to return DataHandler object!");
+            if (dhl == null) {
+                return Status.failed("DataHandler() failed to return DataHandler object!");
+            }
 
-			// get content
-			Object content = dhl.getContent();	// API TEST
+            // get content
+            Object content = dhl.getContent();    // API TEST
 
-			if( content == null )
-		    		return Status.failed("getContent failed to return non-null Object!");
-		} catch (Exception e) {
-			return Status.failed("Exception caught!");
-		}
-		return Status.passed("getContent() test succeeded");
-	}
+            if (content == null) {
+                return Status.failed("getContent failed to return non-null Object!");
+            }
+        } catch (Exception e) {
+            return Status.failed("Exception caught!");
+        }
+        return Status.passed("getContent() test succeeded");
+    }
 }

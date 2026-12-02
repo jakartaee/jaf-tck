@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,50 +17,47 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.MimeType;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import jakarta.activation.MimeType;
 
 import java.io.IOException;
 
+import com.sun.javatest.Status;
 import org.junit.jupiter.api.Test;
 
-import com.sun.javatest.Status;
-
-import jakarta.activation.MimeType;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Create a MimeType instance, use it to call getBaseType() method, if
- * it returns a string representation of this object, then this test
- * passes, otherwise it fails.
+ * Create a MimeType instance, use it to call getBaseType() method, if it returns a string representation of this
+ * object, then this test passes, otherwise it fails.
  */
 
-public class getBaseType_Test
-{
+public class getBaseType_Test {
 
     @Test
-    public void run() throws IOException
-    {
+    public void run() throws IOException {
         Status s = getBaseTypeTest();
         assertEquals(Status.PASSED, s.getType(), "Status " + s);
     }
 
-public Status	getBaseTypeTest()
-{	
-	try {
-		MimeType objmt =  new MimeType("text/plain");
+    public Status getBaseTypeTest() {
+        try {
+            MimeType objmt = new MimeType("text/plain");
 
-		if( objmt == null )
-		    return Status.failed("Failed: to create MimeType object using constructor");
+            if (objmt == null) {
+                return Status.failed("Failed: to create MimeType object using constructor");
+            }
 
-                String basetype =  objmt.getBaseType();       // API TEST
+            String basetype = objmt.getBaseType();       // API TEST
 
-                if( basetype == null )
-                    return Status.failed("Failed: getBaseType() returned null string!");
- 
-	}catch(Exception ex) {
-		return Status.failed("MimeType(String) threw " + ex.toString());
-	}
+            if (basetype == null) {
+                return Status.failed("Failed: getBaseType() returned null string!");
+            }
 
-	return Status.passed("getBaseType(void) test succeeded");
-}
+        } catch (Exception ex) {
+            return Status.failed("MimeType(String) threw " + ex.toString());
+        }
+
+        return Status.passed("getBaseType(void) test succeeded");
+    }
 
 }

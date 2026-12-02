@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,58 +17,57 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.MimeType;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.jupiter.api.Test;
-
-import com.sun.javatest.Status;
-
 import jakarta.activation.MimeType;
 
+import com.sun.javatest.Status;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 /**
- * Create a MimeType instance, use it to call setPrimaryType() method
- * with primary type string parameter, then call getPrimaryType(), if
- * set/get values are equal, then this test passes otherwise it fails.
+ * Create a MimeType instance, use it to call setPrimaryType() method with primary type string parameter, then call
+ * getPrimaryType(), if set/get values are equal, then this test passes otherwise it fails.
  */
 
-public class setPrimaryType_Test
-{
-@Test
-public void testSetPrimaryTypeTest()
-{
-    Status s = setPrimaryTypeTest();
-    assertEquals(Status.PASSED, s.getType(), "Status " + s);
-}
+public class setPrimaryType_Test {
+    @Test
+    public void testSetPrimaryTypeTest() {
+        Status s = setPrimaryTypeTest();
+        assertEquals(Status.PASSED, s.getType(), "Status " + s);
+    }
 
-public Status setPrimaryTypeTest()
-{
-	try {	// create MimeType object
-		MimeType objmt =  new MimeType();
+    public Status setPrimaryTypeTest() {
+        try {    // create MimeType object
+            MimeType objmt = new MimeType();
 
-		if( objmt == null )
-		    return Status.failed("Failed: to create MimeType object using constructor");
+            if (objmt == null) {
+                return Status.failed("Failed: to create MimeType object using constructor");
+            }
 
-                objmt.setPrimaryType("html");       // API TEST
+            objmt.setPrimaryType("html");       // API TEST
 
-                if( !(objmt.getPrimaryType()).equals("html") )
-                    return Status.failed("Failed: setPrimaryType(String) returned different string.");
+            if (!(objmt.getPrimaryType()).equals("html")) {
+                return Status.failed("Failed: setPrimaryType(String) returned different string.");
+            }
 
-                objmt.setPrimaryType("text");       // API TEST
+            objmt.setPrimaryType("text");       // API TEST
 
-                if( !(objmt.getPrimaryType()).equals("text") )
-                    return Status.failed("Failed: setPrimaryType(String) returned different string.");
+            if (!(objmt.getPrimaryType()).equals("text")) {
+                return Status.failed("Failed: setPrimaryType(String) returned different string.");
+            }
 
-                objmt.setPrimaryType("");       // API TEST
+            objmt.setPrimaryType("");       // API TEST
 
-                if( !(objmt.getPrimaryType()).equals("") )
-                    return Status.failed("Failed: setPrimaryType(String) returned different string.");
+            if (!(objmt.getPrimaryType()).equals("")) {
+                return Status.failed("Failed: setPrimaryType(String) returned different string.");
+            }
 
-	} catch(Exception ex) {
-		ex.printStackTrace();
-		return Status.failed("setPrimaryType(string) threw " + ex.toString());
-	}
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            return Status.failed("setPrimaryType(string) threw " + ex.toString());
+        }
 
-	return Status.passed("setPrimaryType(string) test succeeded");
-}
+        return Status.passed("setPrimaryType(string) test succeeded");
+    }
 
 }

@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,54 +17,51 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.MimeTypeParameterList;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.jupiter.api.Test;
+import jakarta.activation.MimeTypeParameterList;
 
 import com.sun.javatest.Status;
+import org.junit.jupiter.api.Test;
 
-import jakarta.activation.MimeTypeParameterList;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Create MimeTypeParameterList objects using constructors listed below: <p>
- *
- * TEST: MimeTypeParameterList();  <p>
- * TEST: MimeTypeParameterList(String);  <p>
- *
+ * <p>
+ * TEST: MimeTypeParameterList();  <p> TEST: MimeTypeParameterList(String);  <p>
+ * <p>
  * If this operation is successfull then this testcase passes, otherwise it fails.
  */
 
-public class MimeTypeParameterList_Test
-{
+public class MimeTypeParameterList_Test {
 
-@Test
-public void testMimeTypeParameterListTest()
-{
-    Status s = mimeTypeParameterListTest();
-    assertEquals(Status.PASSED, s.getType(), "Status " + s);
-}
+    @Test
+    public void testMimeTypeParameterListTest() {
+        Status s = mimeTypeParameterListTest();
+        assertEquals(Status.PASSED, s.getType(), "Status " + s);
+    }
 
-public Status mimeTypeParameterListTest()
-{
-	try {
-		MimeTypeParameterList mtpl1 =  new MimeTypeParameterList();	// API TEST
-
-		if( mtpl1 == null )
-		    return Status.failed("Failed: to create MimeTypeParameterList object using default constructor");
-	} catch(Exception ex) {
-		return Status.failed("MimeType() threw " + ex.toString());
-	}
-
+    public Status mimeTypeParameterListTest() {
         try {
-              MimeTypeParameterList mtpl2 =  new MimeTypeParameterList(";charset=us-ascii;isoset=iso-9000;foo=abc");	// API TEST
+            MimeTypeParameterList mtpl1 = new MimeTypeParameterList();    // API TEST
 
-                if( mtpl2 == null )
-                    return Status.failed("Failed: to create MimeTypeParameterList object using constructor");
-        } catch(Exception ex) {
-                return Status.failed("MimeType(string) threw " + ex.toString());
+            if (mtpl1 == null) {
+                return Status.failed("Failed: to create MimeTypeParameterList object using default constructor");
+            }
+        } catch (Exception ex) {
+            return Status.failed("MimeType() threw " + ex.toString());
         }
 
-	return Status.passed("MimeTypeParameterList(void | String) test succeeded");
-}
+        try {
+            MimeTypeParameterList mtpl2 = new MimeTypeParameterList(";charset=us-ascii;isoset=iso-9000;foo=abc");    // API TEST
+
+            if (mtpl2 == null) {
+                return Status.failed("Failed: to create MimeTypeParameterList object using constructor");
+            }
+        } catch (Exception ex) {
+            return Status.failed("MimeType(string) threw " + ex.toString());
+        }
+
+        return Status.passed("MimeTypeParameterList(void | String) test succeeded");
+    }
 
 }

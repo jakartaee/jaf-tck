@@ -16,7 +16,7 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.FileDataSource;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import jakarta.activation.FileDataSource;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -25,108 +25,102 @@ import java.io.OutputStream;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Paths;
 
+import com.sun.javatest.Status;
 import org.junit.jupiter.api.Test;
 
-import com.sun.javatest.Status;
-
-import jakarta.activation.FileDataSource;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Create an instance of FileDataSource, use it to invoke getInputStream()
- * method, if it returns an InputStream representing the data then this
- * testcase passes, if it throws an appropriate exception then it fails.
+ * Create an instance of FileDataSource, use it to invoke getInputStream() method, if it returns an InputStream
+ * representing the data then this testcase passes, if it throws an appropriate exception then it fails.
  */
 
-public class getInputStream_Test
-{
-private static final String	kFileName = "FDSTestFile.txt";
-private String message;
-private String msgPrefix;
+public class getInputStream_Test {
+    private static final String kFileName = "FDSTestFile.txt";
+    private String message;
+    private String msgPrefix;
 
-@Test
-public void testGetInputStreamTest1()
-{
-    Status s = getInputStreamTest1();
-    assertEquals(Status.PASSED, s.getType(), "Status " + s);
-}
+    @Test
+    public void testGetInputStreamTest1() {
+        Status s = getInputStreamTest1();
+        assertEquals(Status.PASSED, s.getType(), "Status " + s);
+    }
 
-public Status getInputStreamTest1()
-{
-	FileDataSource fdsFromFile = new FileDataSource(new File(kFileName));
-	FileDataSource fdsFromFileName = new FileDataSource(kFileName);
-	FileDataSource fdsFromPath = new FileDataSource(Paths.get(kFileName));
+    public Status getInputStreamTest1() {
+        FileDataSource fdsFromFile = new FileDataSource(new File(kFileName));
+        FileDataSource fdsFromFileName = new FileDataSource(kFileName);
+        FileDataSource fdsFromPath = new FileDataSource(Paths.get(kFileName));
 
-		message = "ioTest succeeded";
+        message = "ioTest succeeded";
 
         msgPrefix = "FileDataSource(File) ";
-        if (!testIO(fdsFromFile))
-                return Status.failed(msgPrefix + message);
+        if (!testIO(fdsFromFile)) {
+            return Status.failed(msgPrefix + message);
+        }
 
         msgPrefix = "FileDataSource(fileName) ";
-        if (!testIO(fdsFromFileName))
-                return Status.failed(msgPrefix + message);
+        if (!testIO(fdsFromFileName)) {
+            return Status.failed(msgPrefix + message);
+        }
 
         msgPrefix = "FileDataSource(Path) ";
-        if (!testIO(fdsFromPath))
-                return Status.failed(msgPrefix + message);
+        if (!testIO(fdsFromPath)) {
+            return Status.failed(msgPrefix + message);
+        }
 
         return Status.passed("getInputStream() " + message);
-}
+    }
 
-@Test
-public void testGetInputStreamTest2()
-{
-    Status s = getInputStreamTest2();
-    assertEquals(Status.PASSED, s.getType(), "Status " + s);
-}
+    @Test
+    public void testGetInputStreamTest2() {
+        Status s = getInputStreamTest2();
+        assertEquals(Status.PASSED, s.getType(), "Status " + s);
+    }
 
-public Status getInputStreamTest2()
-{
+    public Status getInputStreamTest2() {
         InputStream is = null;
         FileDataSource lSource = new FileDataSource("MissingFile");
 
         try {
-                is = lSource.getInputStream();          // API TEST
-                is.close();
+            is = lSource.getInputStream();          // API TEST
+            is.close();
         } catch (FileNotFoundException | NoSuchFileException fnfex) {
-                return Status.passed("getInputStream() test passed");
+            return Status.passed("getInputStream() test passed");
         } catch (Exception ex) {
-                return Status.failed("Failed: unexpected exception " + ex.toString());
+            return Status.failed("Failed: unexpected exception " + ex.toString());
         }
 
         return Status.failed("Failed: getInputStream() didn't throw");
-}
+    }
 
-private boolean testIO(FileDataSource fds)
-{
-	try
-	{
-		//	write some data
-		OutputStream lFileOStream = fds.getOutputStream();
-		if(lFileOStream == null) {
-			message = "ioTest failed: getOutputStream returned null";
-			return false;
-		}
-		
-		byte[] lFileBuffer = { 34, 35, 36, 37 };
-		lFileOStream.write(lFileBuffer);
-		lFileOStream.flush();
-		lFileOStream.close();
-		
-		//	read the same data
-		InputStream lFileIStream = fds.getInputStream();	// API TEST
-		lFileIStream.read(lFileBuffer);
-		if((lFileBuffer[0] != 34) || (lFileBuffer[1] != 35) || (lFileBuffer[2] != 36) || (lFileBuffer[3] != 37)) {
-			message = "ioTest failed: data read from DataSource didn't match what was written";
-			return false;
-		}
-		lFileIStream = null;
+    private boolean testIO(FileDataSource fds) {
+        try {
+            //    write some data
+            OutputStream lFileOStream = fds.getOutputStream();
+            if (lFileOStream == null) {
+                message = "ioTest failed: getOutputStream returned null";
+                return false;
+            }
 
-	} catch(Exception inException) {
-		message = "ioTest failed with Exception: " + inException.toString();
-		return false;
-	}
-	return true;
-}
+            byte[] lFileBuffer = {34, 35, 36, 37};
+            lFileOStream.write(lFileBuffer);
+            lFileOStream.flush();
+            lFileOStream.close();
+
+            //    read the same data
+            InputStream lFileIStream = fds.getInputStream();    // API TEST
+            lFileIStream.read(lFileBuffer);
+            if ((lFileBuffer[0] != 34) || (lFileBuffer[1] != 35) || (lFileBuffer[2] != 36) || (lFileBuffer[3] != 37)) {
+                message = "ioTest failed: data read from DataSource didn't match what was written";
+                return false;
+            }
+            lFileIStream = null;
+
+        } catch (Exception inException) {
+            message = "ioTest failed with Exception: " + inException.toString();
+            return false;
+        }
+        return true;
+    }
 
 }

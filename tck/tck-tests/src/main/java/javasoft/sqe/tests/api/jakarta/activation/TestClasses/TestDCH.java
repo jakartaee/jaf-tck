@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,11 +17,15 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.TestClasses;
 
-import	java.io.*;
-import  java.io.IOException;
-import	jakarta.activation.*;
+import jakarta.activation.ActivationDataFlavor;
+import jakarta.activation.DataContentHandler;
+import jakarta.activation.DataSource;
 
-/** Test DCH that does nothing. Just provides an object 
+import java.io.IOException;
+import java.io.OutputStream;
+
+/**
+ * Test DCH that does nothing. Just provides an object
  */
 
 public class TestDCH implements DataContentHandler {
@@ -29,66 +34,62 @@ public class TestDCH implements DataContentHandler {
     private static Object obj = null;
 
     public static String getDefaultMimeType() {
-	return "test/test";
+        return "test/test";
     }
 
     public static String getDataFlavorName() {
-	return "madeInTestDCH";
+        return "madeInTestDCH";
     }
 
-    public static Object getObject()
-    {
-	if (obj == null)
-	    obj = new TestCommandObject();
+    public static Object getObject() {
+        if (obj == null) {
+            obj = new TestCommandObject();
+        }
 
-	return obj;
+        return obj;
     }
 
-    public TestDCH(String mimeType)
-    {
-	this.df = new ActivationDataFlavor(mimeType, getDataFlavorName());
+    public TestDCH(String mimeType) {
+        this.df = new ActivationDataFlavor(mimeType, getDataFlavorName());
     }
 
-    public TestDCH()
-    {
-	this(getDefaultMimeType());
+    public TestDCH() {
+        this(getDefaultMimeType());
     }
 
-    public ActivationDataFlavor[] getTransferDataFlavors()
-    {
-	ActivationDataFlavor dfs [] = new ActivationDataFlavor[1];
-	dfs[0] = df;
-	return dfs;
+    public ActivationDataFlavor[] getTransferDataFlavors() {
+        ActivationDataFlavor dfs[] = new ActivationDataFlavor[1];
+        dfs[0] = df;
+        return dfs;
     }
 
     public Object getTransferData(ActivationDataFlavor df, DataSource ds) throws IOException {
-	if (!this.df.isMimeTypeEqual(df.getMimeType()))
-	    throw new IOException("Unsupported Flavor: " + df);
+        if (!this.df.isMimeTypeEqual(df.getMimeType())) {
+            throw new IOException("Unsupported Flavor: " + df);
+        }
 
-	return getObject();
+        return getObject();
     }
+
     /**
-     * Return an object representing the data in its most preferred form.
-     * Generally this will be the form described by the first
-     * ActivationDataFlavor returned by the getTransferDataFlavors method.
+     * Return an object representing the data in its most preferred form. Generally this will be the form described by
+     * the first ActivationDataFlavor returned by the getTransferDataFlavors method.
      */
 
-    public Object getContent(DataSource ds) throws IOException
-    {
-	return obj;
+    public Object getContent(DataSource ds) throws IOException {
+        return obj;
     }
+
     /**
-     * Convert the object to a byte stream of the specified MIME type
-     * and write it to the output stream.
+     * Convert the object to a byte stream of the specified MIME type and write it to the output stream.
      */
 
-    public void writeTo(Object obj, String mimeType, OutputStream os ) throws IOException {
-	// tests not counting on this doing anything for now.
+    public void writeTo(Object obj, String mimeType, OutputStream os) throws IOException {
+        // tests not counting on this doing anything for now.
     }
     // methods of TestDCH  (testing convenience)
 
-    public String getMimeType()
-    {
-	return df.getMimeType();
+    public String getMimeType() {
+        return df.getMimeType();
     }
 }

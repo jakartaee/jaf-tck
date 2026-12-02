@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,45 +17,43 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.CommandMap;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.jupiter.api.Test;
-
-import com.sun.javatest.Status;
-
 import jakarta.activation.CommandInfo;
 import jakarta.activation.CommandMap;
 import jakarta.activation.MailcapCommandMap;
 
-/** CommandMap is an abstract class. The main functional testing is in the only
- *  provided concrete implementation, MailcapCommandMap, done separately. <p>
- *  We first get the default CommandMap object, then use it to get call the 
- *  getPreferredCommands() api with string parameter, if it returns a non-null
- *  CommandInfo array object then this testcase passes otherwise it fails.
+import com.sun.javatest.Status;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+/**
+ * CommandMap is an abstract class. The main functional testing is in the only provided concrete implementation,
+ * MailcapCommandMap, done separately. <p> We first get the default CommandMap object, then use it to get call the
+ * getPreferredCommands() api with string parameter, if it returns a non-null CommandInfo array object then this
+ * testcase passes otherwise it fails.
  */
 
-public class getPreferredCommands_Test
-{
+public class getPreferredCommands_Test {
     @Test
-    public void run()
-    {
+    public void run() {
         Status s = test();
         assertEquals(Status.PASSED, s.getType(), "Status " + s);
     }
 
-	public Status test()
-	{
-		// does getDefaultCommandMap return a MailcapCommandMap?
-		CommandMap lCommandMap = CommandMap.getDefaultCommandMap();
+    public Status test() {
+        // does getDefaultCommandMap return a MailcapCommandMap?
+        CommandMap lCommandMap = CommandMap.getDefaultCommandMap();
 
-		if (!(lCommandMap instanceof MailcapCommandMap))
-	    	    return Status.failed("getDefaultCommandMap() did not return MailcapCommandMap");
-	
-		CommandInfo[] comap = lCommandMap.getPreferredCommands("text/plain");	// API TEST
+        if (!(lCommandMap instanceof MailcapCommandMap)) {
+            return Status.failed("getDefaultCommandMap() did not return MailcapCommandMap");
+        }
 
-		if( comap == null )
-		    return Status.failed("getPreferredCommands failed to return CommandInfo array!");
+        CommandInfo[] comap = lCommandMap.getPreferredCommands("text/plain");    // API TEST
 
-		return Status.passed("getPreferredCommands() Test succeeded");
-	}
+        if (comap == null) {
+            return Status.failed("getPreferredCommands failed to return CommandInfo array!");
+        }
+
+        return Status.passed("getPreferredCommands() Test succeeded");
+    }
 }

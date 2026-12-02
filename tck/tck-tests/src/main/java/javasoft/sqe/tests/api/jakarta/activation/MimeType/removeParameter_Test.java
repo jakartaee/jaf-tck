@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,62 +17,63 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.MimeType;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.jupiter.api.Test;
-
-import com.sun.javatest.Status;
-
 import jakarta.activation.MimeType;
 
+import com.sun.javatest.Status;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 /**
- * Create a MimeType instance, use it to call removeParameter() method with
- * given string name, then call getParameter(), if this method returns null
- * (since it has been deleted), then this test passes otherwise it fails.
+ * Create a MimeType instance, use it to call removeParameter() method with given string name, then call getParameter(),
+ * if this method returns null (since it has been deleted), then this test passes otherwise it fails.
  */
 
-public class removeParameter_Test
-{
+public class removeParameter_Test {
 
-@Test
-public void testRemoveParameterTest()
-{
-    Status s = removeParameterTest();
-    assertEquals(Status.PASSED, s.getType(), "Status " + s);
-}
+    @Test
+    public void testRemoveParameterTest() {
+        Status s = removeParameterTest();
+        assertEquals(Status.PASSED, s.getType(), "Status " + s);
+    }
 
-public Status removeParameterTest()
-{
-	try {	// create MimeType object
-		MimeType objmt =  new MimeType();
+    public Status removeParameterTest() {
+        try {    // create MimeType object
+            MimeType objmt = new MimeType();
 
-		if( objmt == null )
-		    return Status.failed("Failed: to create MimeType object using a constructor");
+            if (objmt == null) {
+                return Status.failed("Failed: to create MimeType object using a constructor");
+            }
 
-		objmt.setParameter("charset", "us-ascii");
-		objmt.removeParameter("charset");		// API TEST
+            objmt.setParameter("charset", "us-ascii");
+            objmt.removeParameter("charset");        // API TEST
 
-		if( objmt.getParameter("charset") != null )
-		    return Status.failed("Failed: removeParameter(charset)");
+            if (objmt.getParameter("charset") != null) {
+                return Status.failed("Failed: removeParameter(charset)");
+            }
 
-		objmt.setParameter("abc", "xyz");
-		objmt.removeParameter("abc");
+            objmt.setParameter("abc", "xyz");
+            objmt.removeParameter("abc");
 
-		if( objmt.getParameter("abc") != null )	// API TEST
-		    return Status.failed("Failed: removeParameter(abc)");
+            if (objmt.getParameter("abc") != null)    // API TEST
+            {
+                return Status.failed("Failed: removeParameter(abc)");
+            }
 
-		objmt.setParameter("foo", "");
-		objmt.removeParameter("foo");		// API TEST
+            objmt.setParameter("foo", "");
+            objmt.removeParameter("foo");        // API TEST
 
-                if( objmt.getParameter("foo") != null )     // API TEST
-                    return Status.failed("Failed: removeParameter(foo)");
+            if (objmt.getParameter("foo") != null)     // API TEST
+            {
+                return Status.failed("Failed: removeParameter(foo)");
+            }
 
-	} catch(Exception ex) {
-		ex.printStackTrace();
-		return Status.failed("removeParameter(string) threw " + ex.toString());
-	}
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            return Status.failed("removeParameter(string) threw " + ex.toString());
+        }
 
-	return Status.passed("removeParameter(String) test succeeded");
-}
+        return Status.passed("removeParameter(String) test succeeded");
+    }
 
 }

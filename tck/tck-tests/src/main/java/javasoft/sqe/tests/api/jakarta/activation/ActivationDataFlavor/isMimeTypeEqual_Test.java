@@ -16,42 +16,37 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.ActivationDataFlavor;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.jupiter.api.Test;
-
-import com.sun.javatest.Status;
-
 import jakarta.activation.ActivationDataFlavor;
 
+import com.sun.javatest.Status;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 /**
- * We test the isMimeTypeEqual(string) by passing it string objects,
- * if this api returns a boolean {true|false} value then it passes.
- * We test by using equal/not-equal parameter values.
+ * We test the isMimeTypeEqual(string) by passing it string objects, if this api returns a boolean {true|false} value
+ * then it passes. We test by using equal/not-equal parameter values.
  */
 
 public class isMimeTypeEqual_Test {
 
     // Tests for equals:
     @Test
-    public void testForEquals()
-    {
+    public void testForEquals() {
         Status s = callADFEquals("text/plain", "text/plain", true);
         assertEquals(Status.PASSED, s.getType(), "Status " + s);
     }
 
     // Tests for not equals:
     @Test
-    public void testForNotEquals()
-    {
+    public void testForNotEquals() {
         Status s = callADFEquals("text/plain", "image/gif", false);
         assertEquals(Status.PASSED, s.getType(), "Status " + s);
     }
 
     // Test for equals with params
     @Test
-    public void testForEqualsParams()
-    {
+    public void testForEqualsParams() {
         Status s = callADFEquals("text/plain; charset=us-ascii; x-java-view=Viewer",
                 "text/plain; x-java-view=Viewer; charset=us-ascii", true);
         assertEquals(Status.PASSED, s.getType(), "Status " + s);
@@ -59,25 +54,24 @@ public class isMimeTypeEqual_Test {
 
     // Test for not equals with params
     @Test
-    public void testForNotEqualsParams()
-    {
+    public void testForNotEqualsParams() {
         Status s = callADFEquals("text/plain; charset=us-ascii; x-java-view=Viewer",
                 "text/plain; x-java-view=Viewer", true);
         assertEquals(Status.PASSED, s.getType(), "Status " + s);
     }
 
     // private implementation methods
-    private Status callADFEquals(String adfMimeType,String dfMimeType,
-				 boolean expectedResult)
-    {
-	ActivationDataFlavor adf = new ActivationDataFlavor(adfMimeType,adfMimeType);
+    private Status callADFEquals(String adfMimeType, String dfMimeType,
+                                 boolean expectedResult) {
+        ActivationDataFlavor adf = new ActivationDataFlavor(adfMimeType, adfMimeType);
 
-	boolean result;
-	result = adf.isMimeTypeEqual(dfMimeType);	// API TEST
+        boolean result;
+        result = adf.isMimeTypeEqual(dfMimeType);    // API TEST
 
-	if(result == expectedResult)
-	    return Status.passed("isMimeTypeEqual() test succeeded");
-	else
-	    return Status.failed("isMimeTypeEqual() test failed");
+        if (result == expectedResult) {
+            return Status.passed("isMimeTypeEqual() test succeeded");
+        } else {
+            return Status.failed("isMimeTypeEqual() test failed");
+        }
     }
 }

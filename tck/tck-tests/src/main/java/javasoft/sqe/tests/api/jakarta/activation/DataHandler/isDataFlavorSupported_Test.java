@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,68 +17,71 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.DataHandler;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import java.io.IOException;
-
-import org.junit.jupiter.api.Test;
-
-import com.sun.javatest.Status;
-
 import jakarta.activation.ActivationDataFlavor;
 import jakarta.activation.DataHandler;
 import jakarta.activation.DataSource;
 import jakarta.activation.FileDataSource;
+
+import java.io.IOException;
+
+import com.sun.javatest.Status;
 import javasoft.sqe.tests.api.jakarta.activation.TestClasses.TestCommandMap;
 import javasoft.sqe.tests.api.jakarta.activation.TestClasses.TestCommandObject;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Using an instance of DataHandler object, invoke isDataFlavorSupported()
- * api, with a specified data flavors if it returns a boolean value then
- * this testcase passes.
+ * Using an instance of DataHandler object, invoke isDataFlavorSupported() api, with a specified data flavors if it
+ * returns a boolean value then this testcase passes.
  */
 
-public class isDataFlavorSupported_Test
-{
-private static final String	kFileName = "foo.txt";
+public class isDataFlavorSupported_Test {
+    private static final String kFileName = "foo.txt";
 
-@Test
-public void testIsDataFlavorSupportedTest() throws IOException
-{
-    Status s = isDataFlavorSupportedTest();
-    assertEquals(Status.PASSED, s.getType(), "Status " + s);
-}
+    @Test
+    public void testIsDataFlavorSupportedTest() throws IOException {
+        Status s = isDataFlavorSupportedTest();
+        assertEquals(Status.PASSED, s.getType(), "Status " + s);
+    }
 
-public Status isDataFlavorSupportedTest()
-{	
-    DataSource fds = new FileDataSource(kFileName);
-    DataHandler dh1 = new DataHandler(fds);
-    String mimeType = fds.getContentType();
-    ActivationDataFlavor refdf = new ActivationDataFlavor(mimeType, "who cares?");
-    dh1.setCommandMap(new TestCommandMap(mimeType));
-    
-    ActivationDataFlavor wrongMimeDF = new ActivationDataFlavor("moo/poo", "extraneous human readable name");
+    public Status isDataFlavorSupportedTest() {
+        DataSource fds = new FileDataSource(kFileName);
+        DataHandler dh1 = new DataHandler(fds);
+        String mimeType = fds.getContentType();
+        ActivationDataFlavor refdf = new ActivationDataFlavor(mimeType, "who cares?");
+        dh1.setCommandMap(new TestCommandMap(mimeType));
 
-    if (!dh1.isDataFlavorSupported(refdf))	// API TEST
-	return Status.failed("DataHandler(DataSource).isDataSupported(df) unexpected false");
-	
-    if (dh1.isDataFlavorSupported(wrongMimeDF))		// API TEST
-	return Status.failed("DataHandler(DataSource).isDataSupported(wrongMimeDF) unexpected true");
-	
-    DataHandler dh2 = new DataHandler(new TestCommandObject(), "foo/goo");
-    refdf = new ActivationDataFlavor("foo/goo", "anything goes");
-    
-    dh2.setCommandMap(new TestCommandMap("foo/goo"));
-    
-    wrongMimeDF = new ActivationDataFlavor("moo/poo", "extraneous human readable name");
+        ActivationDataFlavor wrongMimeDF = new ActivationDataFlavor("moo/poo", "extraneous human readable name");
 
-    if (!dh2.isDataFlavorSupported(refdf))	// API TEST
-	return Status.failed("DataHandler(Object,String).isDataSupported(df) unexpected false");
-	
-    if (dh2.isDataFlavorSupported(wrongMimeDF))		// API TEST
-	return Status.failed("DataHandler(Object,String).isDataSupported(wrongMimeDF) unexpected true");
+        if (!dh1.isDataFlavorSupported(refdf))    // API TEST
+        {
+            return Status.failed("DataHandler(DataSource).isDataSupported(df) unexpected false");
+        }
 
-    return Status.passed("isDataFlavorSupported() test succeeded");
-}
+        if (dh1.isDataFlavorSupported(wrongMimeDF))        // API TEST
+        {
+            return Status.failed("DataHandler(DataSource).isDataSupported(wrongMimeDF) unexpected true");
+        }
+
+        DataHandler dh2 = new DataHandler(new TestCommandObject(), "foo/goo");
+        refdf = new ActivationDataFlavor("foo/goo", "anything goes");
+
+        dh2.setCommandMap(new TestCommandMap("foo/goo"));
+
+        wrongMimeDF = new ActivationDataFlavor("moo/poo", "extraneous human readable name");
+
+        if (!dh2.isDataFlavorSupported(refdf))    // API TEST
+        {
+            return Status.failed("DataHandler(Object,String).isDataSupported(df) unexpected false");
+        }
+
+        if (dh2.isDataFlavorSupported(wrongMimeDF))        // API TEST
+        {
+            return Status.failed("DataHandler(Object,String).isDataSupported(wrongMimeDF) unexpected true");
+        }
+
+        return Status.passed("isDataFlavorSupported() test succeeded");
+    }
 
 }

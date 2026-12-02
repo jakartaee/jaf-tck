@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,74 +17,71 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.MimeType;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import jakarta.activation.MimeType;
 
 import java.io.IOException;
 
+import com.sun.javatest.Status;
 import org.junit.jupiter.api.Test;
 
-import com.sun.javatest.Status;
-
-import jakarta.activation.MimeType;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Create a MimeType instance, use it to call getPrimaryType() method, if it
- * returns a primary (string) type of this object, then this test passes,
- * otherwise it fails.
+ * Create a MimeType instance, use it to call getPrimaryType() method, if it returns a primary (string) type of this
+ * object, then this test passes, otherwise it fails.
  */
 
-public class getPrimaryType_Test
-{
-@Test
-public void testGetPrimaryTypeTest1() throws IOException
-{
-    Status s = getPrimaryTypeTest1();
-    assertEquals(Status.PASSED, s.getType(), "Status " + s);
-}
+public class getPrimaryType_Test {
+    @Test
+    public void testGetPrimaryTypeTest1() throws IOException {
+        Status s = getPrimaryTypeTest1();
+        assertEquals(Status.PASSED, s.getType(), "Status " + s);
+    }
 
-public Status	getPrimaryTypeTest1()
-{	
-	try {
-		MimeType objmt =  new MimeType("text/plain");
-		if( objmt == null )
-		    return Status.failed("Failed: to create MimeType object using constructor");
-
-                String primetype =  objmt.getPrimaryType();       // API TEST
-
-                if( primetype == null )
-                    return Status.failed("Failed: getPrimaryType() returned null string!");
- 
-	} catch(Exception ex) {
-		return Status.failed("getPrimaryType() threw " + ex.toString());
-	}
-
-	return Status.passed("getPrimaryType(void) test succeeded");
-}
-
-@Test
-public void testGetPrimaryTypeTest2() throws IOException
-{
-    Status s = getPrimaryTypeTest2();
-    assertEquals(Status.PASSED, s.getType(), "Status " + s);
-}
-
-public Status   getPrimaryTypeTest2()
-{
+    public Status getPrimaryTypeTest1() {
         try {
-                MimeType objmt =  new MimeType();
-                if( objmt == null )
-                    return Status.failed("Failed: to create MimeType object using constructor");
+            MimeType objmt = new MimeType("text/plain");
+            if (objmt == null) {
+                return Status.failed("Failed: to create MimeType object using constructor");
+            }
 
-                String primetype =  objmt.getPrimaryType();       // API TEST
+            String primetype = objmt.getPrimaryType();       // API TEST
 
-                if( primetype != null )
-                    return Status.passed("getPrimaryType() test succeeded");
+            if (primetype == null) {
+                return Status.failed("Failed: getPrimaryType() returned null string!");
+            }
 
-        } catch(Exception ex) {
-                return Status.failed("getPrimaryType() threw " + ex.toString());
+        } catch (Exception ex) {
+            return Status.failed("getPrimaryType() threw " + ex.toString());
+        }
+
+        return Status.passed("getPrimaryType(void) test succeeded");
+    }
+
+    @Test
+    public void testGetPrimaryTypeTest2() throws IOException {
+        Status s = getPrimaryTypeTest2();
+        assertEquals(Status.PASSED, s.getType(), "Status " + s);
+    }
+
+    public Status getPrimaryTypeTest2() {
+        try {
+            MimeType objmt = new MimeType();
+            if (objmt == null) {
+                return Status.failed("Failed: to create MimeType object using constructor");
+            }
+
+            String primetype = objmt.getPrimaryType();       // API TEST
+
+            if (primetype != null) {
+                return Status.passed("getPrimaryType() test succeeded");
+            }
+
+        } catch (Exception ex) {
+            return Status.failed("getPrimaryType() threw " + ex.toString());
         }
 
         return Status.failed("getPrimaryType(void) test failed");
-}
+    }
 
 }
