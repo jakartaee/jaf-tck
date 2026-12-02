@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,45 +17,43 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.CommandMap;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.jupiter.api.Test;
-
-import com.sun.javatest.Status;
-
 import jakarta.activation.CommandInfo;
 import jakarta.activation.CommandMap;
 import jakarta.activation.MailcapCommandMap;
 
-/** CommandMap is an abstract class. The main functional testing is in the only
- *  provided concrete implementation, MailcapCommandMap, done separately. <p>
- *  Get a CommandMap object by calling getDefaultCommandMap() api then call
- *  getAllCommands() api with string parameter if it returns a CommandInfo
- *  array object then this testcase passes otherwise it fails.
+import com.sun.javatest.Status;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+/**
+ * CommandMap is an abstract class. The main functional testing is in the only provided concrete implementation,
+ * MailcapCommandMap, done separately. <p> Get a CommandMap object by calling getDefaultCommandMap() api then call
+ * getAllCommands() api with string parameter if it returns a CommandInfo array object then this testcase passes
+ * otherwise it fails.
  */
 
-public class getAllCommands_Test
-{
+public class getAllCommands_Test {
     @Test
-    public void run()
-    {
+    public void run() {
         Status s = test();
         assertEquals(Status.PASSED, s.getType(), "Status " + s);
     }
 
-	public Status test()
-	{
-		// does getDefaultCommandMap return a MailcapCommandMap?
-		CommandMap lCommandMap = CommandMap.getDefaultCommandMap();
+    public Status test() {
+        // does getDefaultCommandMap return a MailcapCommandMap?
+        CommandMap lCommandMap = CommandMap.getDefaultCommandMap();
 
-		if (!(lCommandMap instanceof MailcapCommandMap))
-	    	    return Status.failed("getDefaultCommandMap() did not return MailcapCommandMap");
-	
-		CommandInfo[] comap = lCommandMap.getAllCommands("text/plain");
+        if (!(lCommandMap instanceof MailcapCommandMap)) {
+            return Status.failed("getDefaultCommandMap() did not return MailcapCommandMap");
+        }
 
-		if( comap == null )
-		    return Status.failed("getAllCommands failed to return CommandInfo array");
+        CommandInfo[] comap = lCommandMap.getAllCommands("text/plain");
 
-		return Status.passed("getAllCommands() Test succeeded");
-	}
+        if (comap == null) {
+            return Status.failed("getAllCommands failed to return CommandInfo array");
+        }
+
+        return Status.passed("getAllCommands() Test succeeded");
+    }
 }

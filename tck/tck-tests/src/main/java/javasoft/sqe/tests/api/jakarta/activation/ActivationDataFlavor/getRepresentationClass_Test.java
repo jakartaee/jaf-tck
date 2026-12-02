@@ -16,19 +16,17 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.ActivationDataFlavor;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.jupiter.api.Test;
-
-import com.sun.javatest.Status;
-
 import jakarta.activation.ActivationDataFlavor;
 
+import com.sun.javatest.Status;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 /**
- * We first create an object of type ActivationDataFlavor(Class,String),
- * call getRepresentationClass() api on that object, if it returns
- * the same string value as that passed to ActivationDataFlavor
- * constructor then this testcase passes otherwise it fails.
+ * We first create an object of type ActivationDataFlavor(Class,String), call getRepresentationClass() api on that
+ * object, if it returns the same string value as that passed to ActivationDataFlavor constructor then this testcase
+ * passes otherwise it fails.
  */
 
 public class getRepresentationClass_Test {
@@ -40,17 +38,17 @@ public class getRepresentationClass_Test {
     }
 
     // Tests for equals:
-    private Status testGetRepresentationClass()
-    {
-	String humanName = "Human Presentable Name";
-	Class myClass = humanName.getClass();
+    private Status testGetRepresentationClass() {
+        String humanName = "Human Presentable Name";
+        Class myClass = humanName.getClass();
 
-	ActivationDataFlavor adf = new ActivationDataFlavor(myClass,humanName);
+        ActivationDataFlavor adf = new ActivationDataFlavor(myClass, humanName);
 
- 	if(adf.getRepresentationClass().equals(myClass))
-	    return Status.passed("getRepresentationClass() test succeeded");
-	else
-	    return Status.failed("getRepresentationClass() test failed: "
-					+ adf.getRepresentationClass() + " != " + myClass);
+        if (adf.getRepresentationClass().equals(myClass)) {
+            return Status.passed("getRepresentationClass() test succeeded");
+        } else {
+            return Status.failed("getRepresentationClass() test failed: "
+                    + adf.getRepresentationClass() + " != " + myClass);
+        }
     }
 }

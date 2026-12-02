@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,16 +17,17 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.TestClasses;
 
-import	java.io.IOException;
-import	jakarta.activation.*;
+import jakarta.activation.CommandInfo;
+
+import java.io.IOException;
 
 public class TestNoBeans {
     private static final String className =
-	"javasoft.sqe.tests.jakarta.activation.TestClasses.TestCommandObject";
+            "javasoft.sqe.tests.api.jakarta.activation.TestClasses.TestCommandObject";
     private static final String verb = "view";
 
     public static Object test() throws IOException, ClassNotFoundException {
-	CommandInfo cInfo = new CommandInfo(verb, className);
-	return cInfo.getCommandObject(null, TestNoBeans.class.getClassLoader());
+        CommandInfo cInfo = new CommandInfo(verb, className);
+        return cInfo.getCommandObject(null, TestNoBeans.class.getClassLoader());
     }
 }

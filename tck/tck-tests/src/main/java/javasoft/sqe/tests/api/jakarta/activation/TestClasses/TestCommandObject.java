@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,7 +17,8 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.TestClasses;
 
-import jakarta.activation.*;
+import jakarta.activation.CommandObject;
+import jakarta.activation.DataHandler;
 
 /**
  * This is utility library routine.
@@ -27,25 +29,25 @@ public class TestCommandObject implements CommandObject {
     private DataHandler dh = null;
     private String verb = null;
     private boolean wasCalled = false;
-    
+
     public TestCommandObject() {
     }
-    
+
     public void setCommandContext(String verb, DataHandler dh) {
-	this.dh = dh;
-	this.verb = verb;
-	wasCalled = true;
+        this.dh = dh;
+        this.verb = verb;
+        wasCalled = true;
     }
-    
+
     public String getVerb() {
-	return verb;
+        return verb;
     }
 
     public DataHandler getDataHandler() {
-	return dh;
+        return dh;
     }
 
     public boolean getWasCalled() {
-	return wasCalled;
+        return wasCalled;
     }
 }

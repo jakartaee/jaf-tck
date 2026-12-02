@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,89 +17,90 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.MimeType;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.jupiter.api.Test;
-
-import com.sun.javatest.Status;
-
 import jakarta.activation.MimeType;
 
+import com.sun.javatest.Status;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 /**
- Test: boolean match(MimeType); Determine of the primary and sub type
-       of this object is the same as the what is in the given type.
-<p>
- Test: boolean match(String); Determine of the primary and sub type of
-       this object is the same as the content type described in rawdata.
-<p>
- Create a MimeType instance, use it to call match() method with
- mimetype/string parameters, if match returns boolean value then
- this test passes otherwise it fails.
-*/
+ * Test: boolean match(MimeType); Determine of the primary and sub type of this object is the same as the what is in the
+ * given type.
+ * <p>
+ * Test: boolean match(String); Determine of the primary and sub type of this object is the same as the content type
+ * described in rawdata.
+ * <p>
+ * Create a MimeType instance, use it to call match() method with mimetype/string parameters, if match returns boolean
+ * value then this test passes otherwise it fails.
+ */
 
-public class match_Test
-{
-@Test
-public void testMatchTest1()
-{
-    Status s = matchTest1();
-    assertEquals(Status.PASSED, s.getType(), "Status " + s);
-}
+public class match_Test {
+    @Test
+    public void testMatchTest1() {
+        Status s = matchTest1();
+        assertEquals(Status.PASSED, s.getType(), "Status " + s);
+    }
 
-public Status matchTest1()
-{	
-	try {	// create MimeType objects using constructors
-		MimeType defmt = new MimeType();
-		MimeType objmt = new MimeType("text", "plain");
+    public Status matchTest1() {
+        try {    // create MimeType objects using constructors
+            MimeType defmt = new MimeType();
+            MimeType objmt = new MimeType("text", "plain");
 
-		if( objmt == null || defmt == null )
-		    return Status.failed("Failed: to create MimeType object using constructor");
+            if (objmt == null || defmt == null) {
+                return Status.failed("Failed: to create MimeType object using constructor");
+            }
 
-		boolean didMatch = objmt.match(objmt);	// API TEST
+            boolean didMatch = objmt.match(objmt);    // API TEST
 
-                if( didMatch == false )
-                    return Status.failed("Failed: match(): the primary and sub type different.");
+            if (didMatch == false) {
+                return Status.failed("Failed: match(): the primary and sub type different.");
+            }
 
-		didMatch = objmt.match(defmt);	// API TEST
+            didMatch = objmt.match(defmt);    // API TEST
 
-		if( didMatch )
-		    return Status.failed("Failed: match(): the primary and sub type are same.");
- 
-	} catch(Exception ex) {
-		ex.printStackTrace();
-		return Status.failed("match() threw " + ex.toString());
-	}
+            if (didMatch) {
+                return Status.failed("Failed: match(): the primary and sub type are same.");
+            }
 
-	return Status.passed("match(MimeType) test succeeded");
-}
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            return Status.failed("match() threw " + ex.toString());
+        }
 
-@Test
-public void testMatchTest2()
-{
-    Status s = matchTest2();
-    assertEquals(Status.PASSED, s.getType(), "Status " + s);
-}
+        return Status.passed("match(MimeType) test succeeded");
+    }
 
-public Status matchTest2()
-{
-        try {	// create MimeType object using constructor
-                MimeType objmt =  new MimeType("text/html");
+    @Test
+    public void testMatchTest2() {
+        Status s = matchTest2();
+        assertEquals(Status.PASSED, s.getType(), "Status " + s);
+    }
 
-                if( objmt == null )
-                    return Status.failed("Failed: to create MimeType object using constructor");
+    public Status matchTest2() {
+        try {    // create MimeType object using constructor
+            MimeType objmt = new MimeType("text/html");
 
-                if( !objmt.match("text/html") )  	// API TEST
-                    return Status.failed("Failed: match(): primary and sub type are same.");
+            if (objmt == null) {
+                return Status.failed("Failed: to create MimeType object using constructor");
+            }
 
-		if( objmt.match("text/plain") )	// API TEST
-		    return Status.failed("Failed: match(): primary and sub type different. ");
+            if (!objmt.match("text/html"))    // API TEST
+            {
+                return Status.failed("Failed: match(): primary and sub type are same.");
+            }
 
-        } catch(Exception ex) {
-		ex.printStackTrace();
-                return Status.failed("match() threw " + ex.toString());
+            if (objmt.match("text/plain"))    // API TEST
+            {
+                return Status.failed("Failed: match(): primary and sub type different. ");
+            }
+
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            return Status.failed("match() threw " + ex.toString());
         }
 
         return Status.passed("match(String) test succeeded");
-}
+    }
 
 }

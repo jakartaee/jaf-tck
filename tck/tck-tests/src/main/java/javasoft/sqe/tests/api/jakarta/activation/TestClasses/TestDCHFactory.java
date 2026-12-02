@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,31 +17,31 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.TestClasses;
 
-import	jakarta.activation.*;
+import jakarta.activation.DataContentHandler;
+import jakarta.activation.DataContentHandlerFactory;
 
-/** Test uitlity used by DataHandler class.
+/**
+ * Test uitlity used by DataHandler class.
  */
 
-public class TestDCHFactory implements DataContentHandlerFactory
-{
+public class TestDCHFactory implements DataContentHandlerFactory {
     private String mimeType = null;
 
     public TestDCHFactory() {
     }
 
-    public TestDCHFactory(String mimeType)
-    {
-	this.mimeType = mimeType;
+    public TestDCHFactory(String mimeType) {
+        this.mimeType = mimeType;
     }
     // We allow the factory to make a distinctive TestDCH based upon an optional
     // mimeType constructor argument, to allow tests to prove that 
     // DataHandler.setDataContentHandlerFactory overrides the affect setCommandMap.
 
-    public DataContentHandler createDataContentHandler(String mimeType)
-    {
-	if (this.mimeType != null)
-	    return new TestDCH(this.mimeType);
-	else
-	    return new TestDCH(mimeType);
+    public DataContentHandler createDataContentHandler(String mimeType) {
+        if (this.mimeType != null) {
+            return new TestDCH(this.mimeType);
+        } else {
+            return new TestDCH(mimeType);
+        }
     }
 }

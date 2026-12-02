@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,32 +17,28 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.TestClasses;
 
-import jakarta.activation.*;
+import jakarta.activation.ActivationDataFlavor;
 
 /**
- * this class extends ActivationDataFlavor and provides 
- * public versions of protected methods for JCK testing
+ * this class extends ActivationDataFlavor and provides public versions of protected methods for JCK testing
  */
 
 public class TestActivationDataFlavor extends ActivationDataFlavor {
 
     public TestActivationDataFlavor(String mimeType,
-				    String humanReadableName)
-    {
-	super(mimeType, humanReadableName);
+                                    String humanReadableName) {
+        super(mimeType, humanReadableName);
     }
 
     // we will only override protected methods:
     @SuppressWarnings("deprecation")
     public String testNormalizeMimeTypeParameter(String parameterName,
-						 String parameterValue)
-    {
-	return super.normalizeMimeTypeParameter(parameterName,parameterValue);
+                                                 String parameterValue) {
+        return super.normalizeMimeTypeParameter(parameterName, parameterValue);
     }
 
     @SuppressWarnings("deprecation")
-    public String testNormalizeMimeType(String mimeType)
-    {
-	return super.normalizeMimeType(mimeType);
+    public String testNormalizeMimeType(String mimeType) {
+        return super.normalizeMimeType(mimeType);
     }
 }

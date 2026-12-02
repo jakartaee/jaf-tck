@@ -16,19 +16,17 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.ActivationDataFlavor;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.jupiter.api.Test;
-
-import com.sun.javatest.Status;
-
 import jakarta.activation.ActivationDataFlavor;
 
+import com.sun.javatest.Status;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 /**
- * We first create an object of type ActivationDataFlavor, then
- * call getHumanPresentableName() api on that object, if it returns
- * the same string value as that passed to ActivationDataFlavor 
- * constructor then this testcase passes otherwise it fails.
+ * We first create an object of type ActivationDataFlavor, then call getHumanPresentableName() api on that object, if it
+ * returns the same string value as that passed to ActivationDataFlavor constructor then this testcase passes otherwise
+ * it fails.
  */
 
 public class getHumanPresentableName_Test {
@@ -38,17 +36,19 @@ public class getHumanPresentableName_Test {
         Status s = testGetHumanPresentableName();
         assertEquals(Status.PASSED, s.getType(), "Status " + s);
     }
+
     // Tests for equals:
-    private Status testGetHumanPresentableName()
-    {
-	String humanName = "TextPlain DataFlavor";
+    private Status testGetHumanPresentableName() {
+        String humanName = "TextPlain DataFlavor";
 
-	ActivationDataFlavor adf = new ActivationDataFlavor("text/plain", humanName);
+        ActivationDataFlavor adf = new ActivationDataFlavor("text/plain", humanName);
 
-	if(adf.getHumanPresentableName().equals(humanName))	// API TEST
-	    return Status.passed("getHumanPresentableName() test succeeded");
-	else
-	    return Status.failed("getHumanPresentableName() test failed: "
-					+ adf.getHumanPresentableName() + " != " + humanName);
+        if (adf.getHumanPresentableName().equals(humanName))    // API TEST
+        {
+            return Status.passed("getHumanPresentableName() test succeeded");
+        } else {
+            return Status.failed("getHumanPresentableName() test failed: "
+                    + adf.getHumanPresentableName() + " != " + humanName);
+        }
     }
 }

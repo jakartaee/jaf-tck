@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,53 +17,51 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.MimeType;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.jupiter.api.Test;
-
-import com.sun.javatest.Status;
-
 import jakarta.activation.MimeType;
 
+import com.sun.javatest.Status;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 /**
- * Create a MimeType instance, use it to call setSubType() method
- * with subtype string parameter, then call getSubType(), if set/get
- * value is equal, then this test passes otherwise it fails.
+ * Create a MimeType instance, use it to call setSubType() method with subtype string parameter, then call getSubType(),
+ * if set/get value is equal, then this test passes otherwise it fails.
  */
 
-public class setSubType_Test
-{
-@Test
-public void testSetSubTypeTest()
-{
-    Status s = setSubTypeTest();
-    assertEquals(Status.PASSED, s.getType(), "Status " + s);
-}
+public class setSubType_Test {
+    @Test
+    public void testSetSubTypeTest() {
+        Status s = setSubTypeTest();
+        assertEquals(Status.PASSED, s.getType(), "Status " + s);
+    }
 
-public Status setSubTypeTest()
-{
-	try {	// create MimeType object
-		MimeType objmt =  new MimeType();
+    public Status setSubTypeTest() {
+        try {    // create MimeType object
+            MimeType objmt = new MimeType();
 
-		if( objmt == null )
-		    return Status.failed("Failed: to create MimeType object using constructor");
+            if (objmt == null) {
+                return Status.failed("Failed: to create MimeType object using constructor");
+            }
 
-                objmt.setSubType("html");       // API TEST
+            objmt.setSubType("html");       // API TEST
 
-                if( !(objmt.getSubType()).equals("html") )
-                    return Status.failed("Failed: setSubType(string) returned null string!");
+            if (!(objmt.getSubType()).equals("html")) {
+                return Status.failed("Failed: setSubType(string) returned null string!");
+            }
 
-                objmt.setSubType("");       // API TEST
+            objmt.setSubType("");       // API TEST
 
-                if( !(objmt.getSubType()).equals("") )
-                    return Status.failed("Failed: setSubType(string) returned null string!");
- 
-	} catch(Exception ex) {
-		ex.printStackTrace();
-		return Status.failed("setSubType() threw " + ex.toString());
-	}
+            if (!(objmt.getSubType()).equals("")) {
+                return Status.failed("Failed: setSubType(string) returned null string!");
+            }
 
-	return Status.passed("setSubType(string) test succeeded");
-}
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            return Status.failed("setSubType() threw " + ex.toString());
+        }
+
+        return Status.passed("setSubType(string) test succeeded");
+    }
 
 }

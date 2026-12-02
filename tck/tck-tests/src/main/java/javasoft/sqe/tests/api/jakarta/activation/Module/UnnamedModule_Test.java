@@ -15,17 +15,15 @@
  */
 package javasoft.sqe.tests.api.jakarta.activation.Module;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.jupiter.api.Test;
-
-import com.sun.javatest.Status;
-
 import jakarta.activation.DataSource;
 
+import com.sun.javatest.Status;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 /**
- * Verify that API on module path is able to find and use an implementation,
- * which is provided on the classpath.
+ * Verify that API on module path is able to find and use an implementation, which is provided on the classpath.
  */
 public class UnnamedModule_Test {
 

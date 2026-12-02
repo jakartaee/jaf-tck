@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,62 +17,62 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.FileTypeMap;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import jakarta.activation.FileTypeMap;
 
 import java.io.IOException;
 
+import com.sun.javatest.Status;
+import javasoft.sqe.tests.api.jakarta.activation.TestClasses.TestFileTypeMap;
 import org.junit.jupiter.api.Test;
 
-import com.sun.javatest.Status;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import jakarta.activation.FileTypeMap;
-import javasoft.sqe.tests.api.jakarta.activation.TestClasses.TestFileTypeMap;
-
-/** FileTypeMap is an abstract class. The main functional testing is in the only provided
- *  concrete implementation, MimetypesFileTypeMap, tested separately.<p>
- *  Get a default FileTypeMap object then use it to call setDefaultFileTypeMap() api
- *  with {FileTypeMap|null} parameter, then call getDefaultFileTypeMap() method, if
- *  set/get values are the same then this testcase passes, otherwise it fails.
+/**
+ * FileTypeMap is an abstract class. The main functional testing is in the only provided concrete implementation,
+ * MimetypesFileTypeMap, tested separately.<p> Get a default FileTypeMap object then use it to call
+ * setDefaultFileTypeMap() api with {FileTypeMap|null} parameter, then call getDefaultFileTypeMap() method, if set/get
+ * values are the same then this testcase passes, otherwise it fails.
  */
 
-public class setDefaultFileTypeMap_Test
-{
+public class setDefaultFileTypeMap_Test {
 
     @Test
-    public void test() throws IOException
-    {
+    public void test() throws IOException {
         Status s = run();
         assertEquals(Status.PASSED, s.getType(), "Status " + s);
     }
 
-public Status run()
-{
-	// does getDefaultFileTypeMap return a MimetypesFileTypeMap?
-	FileTypeMap systemTypeMap = FileTypeMap.getDefaultFileTypeMap();
+    public Status run() {
+        // does getDefaultFileTypeMap return a MimetypesFileTypeMap?
+        FileTypeMap systemTypeMap = FileTypeMap.getDefaultFileTypeMap();
 
-	if (systemTypeMap == null)
-	    return Status.failed("getDefaultFileTypeMap() returned null");
-	 
-	// Does setDefaultFileTypeMapMap work?   
-	FileTypeMap testTypeMap = new TestFileTypeMap();
-	FileTypeMap.setDefaultFileTypeMap(testTypeMap); 	// API TEST
+        if (systemTypeMap == null) {
+            return Status.failed("getDefaultFileTypeMap() returned null");
+        }
 
-	if (!testTypeMap.equals(FileTypeMap.getDefaultFileTypeMap()))
-	    return Status.failed("getDefaultFileTypeMap failed to return FileTypeMap provided in setDefaultFileTypeMap");
-    
-	// Does setDefaultFileTypeMap(null) reset the default?  Note that this will return a new instance
-	// of MimetypesFileTypeMap. The original instance was not cached when setDefaultFileTypeMap was called.
+        // Does setDefaultFileTypeMapMap work?
+        FileTypeMap testTypeMap = new TestFileTypeMap();
+        FileTypeMap.setDefaultFileTypeMap(testTypeMap);    // API TEST
 
-	FileTypeMap.setDefaultFileTypeMap(null);	// API TEST
-	FileTypeMap restoredSysTypeMap = FileTypeMap.getDefaultFileTypeMap();
+        if (!testTypeMap.equals(FileTypeMap.getDefaultFileTypeMap())) {
+            return Status.failed("getDefaultFileTypeMap failed to return FileTypeMap provided in setDefaultFileTypeMap");
+        }
 
-	if( restoredSysTypeMap == null)
-	    return Status.failed("after setDefaultFileTypeMap(null) getDefaultFileTypeMap() returned null");
+        // Does setDefaultFileTypeMap(null) reset the default?  Note that this will return a new instance
+        // of MimetypesFileTypeMap. The original instance was not cached when setDefaultFileTypeMap was called.
 
-	if(!restoredSysTypeMap.getClass().equals(systemTypeMap.getClass()))
-	    return Status.failed("setDefaultFileTypeMap(null) didn't reset default to original system map");
+        FileTypeMap.setDefaultFileTypeMap(null);    // API TEST
+        FileTypeMap restoredSysTypeMap = FileTypeMap.getDefaultFileTypeMap();
 
-	return Status.passed("setDefaultFileTypeMap() test succeeded");
-}
+        if (restoredSysTypeMap == null) {
+            return Status.failed("after setDefaultFileTypeMap(null) getDefaultFileTypeMap() returned null");
+        }
+
+        if (!restoredSysTypeMap.getClass().equals(systemTypeMap.getClass())) {
+            return Status.failed("setDefaultFileTypeMap(null) didn't reset default to original system map");
+        }
+
+        return Status.passed("setDefaultFileTypeMap() test succeeded");
+    }
 
 }

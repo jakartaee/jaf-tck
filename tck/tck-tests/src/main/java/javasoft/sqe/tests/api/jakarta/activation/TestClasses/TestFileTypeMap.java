@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,30 +17,30 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.TestClasses;
 
-import	java.io.*;
+import jakarta.activation.FileTypeMap;
+
+import java.io.File;
 import java.nio.file.Path;
 
-import	jakarta.activation.*;
-
-/** Test utility library used by FileTypeMap tests.
+/**
+ * Test utility library used by FileTypeMap tests.
  */
 
-public class TestFileTypeMap extends FileTypeMap
-{
-    public static String getTestType(){
-	    return "test/test";
+public class TestFileTypeMap extends FileTypeMap {
+    public static String getTestType() {
+        return "test/test";
     }
 
     public String getContentType(File f) {
-    	return getTestType();
+        return getTestType();
     }
 
-    public String getContentType(String filename){
-    	return getTestType();
+    public String getContentType(String filename) {
+        return getTestType();
     }
 
-	@Override
-	public String getContentType(Path path) {
-		return getTestType();
-	}
+    @Override
+    public String getContentType(Path path) {
+        return getTestType();
+    }
 }

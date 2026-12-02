@@ -16,51 +16,49 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.FileDataSource;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import jakarta.activation.FileDataSource;
 
 import java.io.File;
 import java.nio.file.Paths;
 
+import com.sun.javatest.Status;
 import org.junit.jupiter.api.Test;
 
-import com.sun.javatest.Status;
-
-import jakarta.activation.FileDataSource;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Create an instance of FileDataSource class and use it to call getName()
- * api, if this method returns non-null object then this testcase passes,
- * otherwise it fails.
+ * Create an instance of FileDataSource class and use it to call getName() api, if this method returns non-null object
+ * then this testcase passes, otherwise it fails.
  */
 
-public class getName_Test
-{
-private static final String	kFileName = "FDSTestFile.txt";
+public class getName_Test {
+    private static final String kFileName = "FDSTestFile.txt";
 
-@Test
-public void testGetNameTest()
-{
-    Status s = getNameTest();
-    assertEquals(Status.PASSED, s.getType(), "Status " + s);
-}
+    @Test
+    public void testGetNameTest() {
+        Status s = getNameTest();
+        assertEquals(Status.PASSED, s.getType(), "Status " + s);
+    }
 
-public Status getNameTest()
-{
-	FileDataSource fdsFromFile = new FileDataSource(new File(kFileName));
-	FileDataSource fdsFromFileName = new FileDataSource(kFileName);
-	FileDataSource fdsFromPath = new FileDataSource(Paths.get(kFileName));
-	String name1 = fdsFromFile.getName();		// API TEST
-	String name2 = fdsFromFileName.getName();	// API TEST
-	String name3 = fdsFromPath.getName();		// API TEST
+    public Status getNameTest() {
+        FileDataSource fdsFromFile = new FileDataSource(new File(kFileName));
+        FileDataSource fdsFromFileName = new FileDataSource(kFileName);
+        FileDataSource fdsFromPath = new FileDataSource(Paths.get(kFileName));
+        String name1 = fdsFromFile.getName();        // API TEST
+        String name2 = fdsFromFileName.getName();    // API TEST
+        String name3 = fdsFromPath.getName();        // API TEST
 
-	if( name1 == null )
-	    return Status.failed("getName() from FileDataSource(File) test failed");
-	if( name2 == null )
-	    return Status.failed("getName() from FileDataSource(String) test failed");
-	if( name3 == null )
-	    return Status.failed("getName() from FileDataSource(Path) test failed");
+        if (name1 == null) {
+            return Status.failed("getName() from FileDataSource(File) test failed");
+        }
+        if (name2 == null) {
+            return Status.failed("getName() from FileDataSource(String) test failed");
+        }
+        if (name3 == null) {
+            return Status.failed("getName() from FileDataSource(Path) test failed");
+        }
 
-	return Status.passed("getName() test passed");
-}
+        return Status.passed("getName() test passed");
+    }
 
 }

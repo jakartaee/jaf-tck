@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,7 +17,7 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.MimeType;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import jakarta.activation.MimeType;
 
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -25,75 +26,77 @@ import java.io.ObjectInput;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
+import com.sun.javatest.Status;
 import org.junit.jupiter.api.Test;
 
-import com.sun.javatest.Status;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import jakarta.activation.MimeType;
-
-/** Test: readExternal(ObjectInput); <p>
- *
- *   The object implements the readExternal method to restore its
- *   contents by calling the methods of DataInput for primitive types
- *   and readObject for objects, strings and arrays. We first write out
- *   a string object using writeExternal() method and then read it back, if
- *   both string values match then this testcase passes, otherwise it fails.
+/**
+ * Test: readExternal(ObjectInput); <p>
+ * <p>
+ * The object implements the readExternal method to restore its contents by calling the methods of DataInput for
+ * primitive types and readObject for objects, strings and arrays. We first write out a string object using
+ * writeExternal() method and then read it back, if both string values match then this testcase passes, otherwise it
+ * fails.
  */
 
-public class readExternal_Test
-{
-@Test
-public void testReadExternalTest()
-{
-    Status s = readExternalTest();
-    assertEquals(Status.PASSED, s.getType(), "Status " + s);
-}
+public class readExternal_Test {
+    @Test
+    public void testReadExternalTest() {
+        Status s = readExternalTest();
+        assertEquals(Status.PASSED, s.getType(), "Status " + s);
+    }
 
-public Status readExternalTest()
-{
-	String mime_text = "TEXT/plain; charset=us-ascii";
+    public Status readExternalTest() {
+        String mime_text = "TEXT/plain; charset=us-ascii";
 
-	try {	// create MimeType object
-	    MimeType objmt =  new MimeType(mime_text);
-	    
-	    if( objmt == null )
-		return Status.failed("Failed: to create MimeType object using a constructor");
-	    
-	    // setup a stream to write out the MT
-	    FileOutputStream fos = new FileOutputStream("junkread");
+        try {    // create MimeType object
+            MimeType objmt = new MimeType(mime_text);
 
-	    if(fos == null)
-		return Status.failed("Failed to create FileOutputStream object.");
-	    
-	    ObjectOutputStream p = new ObjectOutputStream(fos);
-	    if(p == null)
-		return Status.failed("Failed to create FileOutputStream object.");
-	    
-	    // write out the MT and close
-	    objmt.writeExternal(p);
-	    fos.flush();
-	    fos.close();
+            if (objmt == null) {
+                return Status.failed("Failed: to create MimeType object using a constructor");
+            }
 
-	    FileInputStream fis = new FileInputStream("junkread");
+            // setup a stream to write out the MT
+            FileOutputStream fos = new FileOutputStream("junkread");
 
-	    if( fis == null )
-		return Status.failed("Failed to create FileInputStream object.");
+            if (fos == null) {
+                return Status.failed("Failed to create FileOutputStream object.");
+            }
 
-	    ObjectInputStream ips = new ObjectInputStream((InputStream)fis);
+            ObjectOutputStream p = new ObjectOutputStream(fos);
+            if (p == null) {
+                return Status.failed("Failed to create FileOutputStream object.");
+            }
 
-	    if( ips == null )
-		return Status.failed("Failed to create ObjectInputStream object.");
+            // write out the MT and close
+            objmt.writeExternal(p);
+            fos.flush();
+            fos.close();
 
-	    objmt.readExternal((ObjectInput)ips);	// API TEST
+            FileInputStream fis = new FileInputStream("junkread");
 
-	    if(!objmt.match(mime_text))
-		return Status.failed("Type externalized doesn't match original type!");
+            if (fis == null) {
+                return Status.failed("Failed to create FileInputStream object.");
+            }
 
-	} catch(Exception ex) {
-	    return Status.failed("readExternal(ObjectInput) threw " + ex.toString());
-	}
-	
-	return Status.passed("readExternal(ObjectInput) test succeeded");
-}
+            ObjectInputStream ips = new ObjectInputStream((InputStream) fis);
+
+            if (ips == null) {
+                return Status.failed("Failed to create ObjectInputStream object.");
+            }
+
+            objmt.readExternal((ObjectInput) ips);    // API TEST
+
+            if (!objmt.match(mime_text)) {
+                return Status.failed("Type externalized doesn't match original type!");
+            }
+
+        } catch (Exception ex) {
+            return Status.failed("readExternal(ObjectInput) threw " + ex.toString());
+        }
+
+        return Status.passed("readExternal(ObjectInput) test succeeded");
+    }
 
 }

@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,84 +17,78 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.ActivationDataFlavor;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.jupiter.api.Test;
-
-import com.sun.javatest.Status;
-
 import jakarta.activation.ActivationDataFlavor;
 
+import com.sun.javatest.Status;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 /**
- * Here we test the three ActivationDataFlavor(..) constructors.
- * We do this by passing the expected parameters and then by verifying
- * that ActivationDataFlavor object type get created. If so then this
- * testcase passes otherwise it fails.
+ * Here we test the three ActivationDataFlavor(..) constructors. We do this by passing the expected parameters and then
+ * by verifying that ActivationDataFlavor object type get created. If so then this testcase passes otherwise it fails.
  */
 
 public class ActivationDataFlavor_Test {
 
     // Tests for ActivationDataFlavor constructors:
     @Test
-    public void testForActivationDF1()
-    {
+    public void testForActivationDF1() {
         Status s = callADF_1("text/plain", "text/plain", true);
         assertEquals(Status.PASSED, s.getType(), "Status " + s);
     }
 
     @Test
-    public void testForActivationDF2()
-    {
-    	Status s = callADF_2();
-    	assertEquals(Status.PASSED, s.getType(), "Status " + s);
+    public void testForActivationDF2() {
+        Status s = callADF_2();
+        assertEquals(Status.PASSED, s.getType(), "Status " + s);
     }
 
     @Test
-    public void testForActivationDF3()
-    {
+    public void testForActivationDF3() {
         Status s = callADF_3();
         assertEquals(Status.PASSED, s.getType(), "Status " + s);
     }
 
     // private implementation methods
 
-    private Status callADF_1(String adfMimeType,String dfMimeType,boolean expectedResult)
-    {
-	ActivationDataFlavor adf = new ActivationDataFlavor(adfMimeType,adfMimeType);	// API TEST
-	ActivationDataFlavor df = new ActivationDataFlavor(dfMimeType,dfMimeType);
+    private Status callADF_1(String adfMimeType, String dfMimeType, boolean expectedResult) {
+        ActivationDataFlavor adf = new ActivationDataFlavor(adfMimeType, adfMimeType);    // API TEST
+        ActivationDataFlavor df = new ActivationDataFlavor(dfMimeType, dfMimeType);
 
-	boolean result = adf.equals(df);
+        boolean result = adf.equals(df);
 
-	if( result == expectedResult)
-	    return Status.passed("ActivationDataFlavor(String,String) test succeeded");
-	else
-	    return Status.failed("ActivationDataFlavor(String,String) test failed");
+        if (result == expectedResult) {
+            return Status.passed("ActivationDataFlavor(String,String) test succeeded");
+        } else {
+            return Status.failed("ActivationDataFlavor(String,String) test failed");
+        }
     }
 
-    private Status callADF_2()
-    {
+    private Status callADF_2() {
         String humanName = "Human Presentable Name";
         Class myClass = humanName.getClass();
 
-        ActivationDataFlavor adf = new ActivationDataFlavor(myClass,humanName);	// API TEST
+        ActivationDataFlavor adf = new ActivationDataFlavor(myClass, humanName);    // API TEST
 
-        if(adf.getRepresentationClass().equals(myClass))
+        if (adf.getRepresentationClass().equals(myClass)) {
             return Status.passed("ActivationDataFlavor(Class,String) test succeeded");
-        else
+        } else {
             return Status.failed("ActivationDataFlavor(Class,String) test failed");
+        }
     }
 
-    private Status callADF_3()
-    {
+    private Status callADF_3() {
         String humanName = "Human Presentable Name";
         Class myClass = humanName.getClass();
-	String mimeType = "text/plain";
+        String mimeType = "text/plain";
 
-        ActivationDataFlavor adf = new ActivationDataFlavor(myClass,mimeType,humanName); // API TEST
+        ActivationDataFlavor adf = new ActivationDataFlavor(myClass, mimeType, humanName); // API TEST
 
-        if(adf.getRepresentationClass().equals(myClass))
+        if (adf.getRepresentationClass().equals(myClass)) {
             return Status.passed("ActivationDataFlavor(Class,String,String) test succeeded");
-        else
+        } else {
             return Status.failed("ActivationDataFlavor(Class,String,String) test failed");
+        }
     }
 }

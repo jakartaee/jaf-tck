@@ -16,43 +16,38 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.ActivationDataFlavor;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
+import com.sun.javatest.Status;
+import javasoft.sqe.tests.api.jakarta.activation.TestClasses.TestActivationDataFlavor;
 import org.junit.jupiter.api.Test;
 
-import com.sun.javatest.Status;
-
-import javasoft.sqe.tests.api.jakarta.activation.TestClasses.TestActivationDataFlavor;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * We create a TestActivationDataFlavor object then invoke
- * testNormalizeMimeType() method which in turn calls
- * normalizeMimeType() api, if it returns the expected
- * string value then this testcase passes, otherwsie it fails.
+ * We create a TestActivationDataFlavor object then invoke testNormalizeMimeType() method which in turn calls
+ * normalizeMimeType() api, if it returns the expected string value then this testcase passes, otherwsie it fails.
  */
 
 public class normalizeMimeType_Test {
 
     @Test
-    public void run()
-    {
+    public void run() {
         Status s = testNormalizeMimeType();
         assertEquals(Status.PASSED, s.getType(), "Status " + s);
     }
 
     // Tests for equals:
-    public Status testNormalizeMimeType()
-    {
-	String mimeType = "text/plain";
-	String expectedValue = mimeType;
+    public Status testNormalizeMimeType() {
+        String mimeType = "text/plain";
+        String expectedValue = mimeType;
 
-	// actual type doesn't matter
-	TestActivationDataFlavor adf = new TestActivationDataFlavor("text/plain","My DataFlavor");
+        // actual type doesn't matter
+        TestActivationDataFlavor adf = new TestActivationDataFlavor("text/plain", "My DataFlavor");
 
-	if(expectedValue.equals(adf.testNormalizeMimeType(mimeType)))
-	    return Status.passed("normalizeMimeType() test succeeded");
-	else
-	    return Status.failed("normalizeMimeType() test failed: "
-				+ adf.testNormalizeMimeType(mimeType) + " != " + expectedValue);
+        if (expectedValue.equals(adf.testNormalizeMimeType(mimeType))) {
+            return Status.passed("normalizeMimeType() test succeeded");
+        } else {
+            return Status.failed("normalizeMimeType() test failed: "
+                    + adf.testNormalizeMimeType(mimeType) + " != " + expectedValue);
+        }
     }
 }

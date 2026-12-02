@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,51 +17,50 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.DataHandler;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.jupiter.api.Test;
-
-import com.sun.javatest.Status;
-
 import jakarta.activation.CommandInfo;
 import jakarta.activation.DataHandler;
 
-/** Create a DataHandler object then use it to invoke getBean() api,
- *  if it returns a non-null Object then this testcase passes,
- *  otherwise it fails.
+import com.sun.javatest.Status;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+/**
+ * Create a DataHandler object then use it to invoke getBean() api, if it returns a non-null Object then this testcase
+ * passes, otherwise it fails.
  */
 
-public class getBean_Test
-{
+public class getBean_Test {
     @Test
-    public void run()
-    {
+    public void run() {
         Status s = test();
         assertEquals(Status.PASSED, s.getType(), "Status " + s);
     }
 
-	public Status test()
-	{
-                String verb = "view";
-                String className = "javasoft.sqe.tests.jakarta.activation.TestClasses.TestCommandObject";
+    public Status test() {
+        String verb = "view";
+        String className = "javasoft.sqe.tests.api.jakarta.activation.TestClasses.TestCommandObject";
 
-		// get CommandInfo object
-		CommandInfo lCommandInfo = new CommandInfo(verb, className);
+        // get CommandInfo object
+        CommandInfo lCommandInfo = new CommandInfo(verb, className);
 
-		if(!(lCommandInfo instanceof CommandInfo))
-	    	    return Status.failed("CommandInfo() failed to return CommandInfo object!");
+        if (!(lCommandInfo instanceof CommandInfo)) {
+            return Status.failed("CommandInfo() failed to return CommandInfo object!");
+        }
 
-		Object obj = new Object(); // just a random object
-		DataHandler dhl = new DataHandler(obj, "foo/goo");
+        Object obj = new Object(); // just a random object
+        DataHandler dhl = new DataHandler(obj, "foo/goo");
 
-                if( dhl == null )
-                    return Status.failed("DataHandler() failed to return DataHandler object!");
+        if (dhl == null) {
+            return Status.failed("DataHandler() failed to return DataHandler object!");
+        }
 
-		Object bean = dhl.getBean(lCommandInfo);	// API TEST
+        Object bean = dhl.getBean(lCommandInfo);    // API TEST
 
-		if( bean == null )
-		    return Status.failed("getBean failed to return non-null Object!");
+        if (bean == null) {
+            return Status.failed("getBean failed to return non-null Object!");
+        }
 
-		return Status.passed("getBean() test succeeded");
-	}
+        return Status.passed("getBean() test succeeded");
+    }
 }

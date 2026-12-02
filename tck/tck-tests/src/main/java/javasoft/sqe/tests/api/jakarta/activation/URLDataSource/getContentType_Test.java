@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -16,7 +17,7 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.URLDataSource;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import jakarta.activation.URLDataSource;
 
 import java.io.File;
 import java.io.IOException;
@@ -24,121 +25,124 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLConnection;
 
+import com.sun.javatest.Status;
 import org.junit.jupiter.api.Test;
 
-import com.sun.javatest.Status;
-
-import jakarta.activation.URLDataSource;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 // Returns the value of the content-type header field of the URL.
 
 /**
- * Create an instance URLDataSource, use it to call getContentType() api,
- * if it returns content type string then this testcase passes, otherwise
- * it fails.
+ * Create an instance URLDataSource, use it to call getContentType() api, if it returns content type string then this
+ * testcase passes, otherwise it fails.
  */
 
-public class getContentType_Test
-{
-private static final String badURLSpec  = "http://www.xyznonexistentdomain.com";
+public class getContentType_Test {
+    private static final String badURLSpec = "http://www.xyznonexistentdomain.com";
 
-@Test
-public void testGetContentTypeTest1() throws MalformedURLException, IOException
-{
-    Status s = getContentTypeTest1();
-    assertEquals(Status.PASSED, s.getType(), "Status " + s);
-}
+    @Test
+    public void testGetContentTypeTest1() throws MalformedURLException, IOException {
+        Status s = getContentTypeTest1();
+        assertEquals(Status.PASSED, s.getType(), "Status " + s);
+    }
 
 
-@SuppressWarnings("deprecation")
-public Status getContentTypeTest1() throws IOException, MalformedURLException
-{
-	File test = File.createTempFile("goodurl", ".html");
-	test.deleteOnExit();
-	URL goodURL = test.toURL();
-	URLDataSource gds = new URLDataSource(goodURL);
+    @SuppressWarnings("deprecation")
+    public Status getContentTypeTest1() throws IOException, MalformedURLException {
+        File test = File.createTempFile("goodurl", ".html");
+        test.deleteOnExit();
+        URL goodURL = test.toURL();
+        URLDataSource gds = new URLDataSource(goodURL);
 
-	if (!goodURL.equals(gds.getURL()))
-		return Status.failed("URLDataSourceTest failed: getURL didn't match initializer");
+        if (!goodURL.equals(gds.getURL())) {
+            return Status.failed("URLDataSourceTest failed: getURL didn't match initializer");
+        }
 
-	String urlName = goodURL.getFile();
-	String dsName = gds.getName();
+        String urlName = goodURL.getFile();
+        String dsName = gds.getName();
 
-	if (urlName == null) {
-	    if (dsName != null)
-		return Status.failed("URLDataSourceTest failed: getName() != URL.getFile()");
-	} else if (!urlName.equals(dsName)){
-	    return Status.failed("URLDataSourceTest failed: getName() != URL.getFile()");
-	}
+        if (urlName == null) {
+            if (dsName != null) {
+                return Status.failed("URLDataSourceTest failed: getName() != URL.getFile()");
+            }
+        } else if (!urlName.equals(dsName)) {
+            return Status.failed("URLDataSourceTest failed: getName() != URL.getFile()");
+        }
 
-	URLConnection uconn = null;
-	try {
-		uconn = goodURL.openConnection();
-	} catch(IOException ioex){
-	}
+        URLConnection uconn = null;
+        try {
+            uconn = goodURL.openConnection();
+        } catch (IOException ioex) {
+        }
 
-	String refType = null;
-	if (uconn != null)
-		refType = uconn.getContentType();
+        String refType = null;
+        if (uconn != null) {
+            refType = uconn.getContentType();
+        }
 
-	// I don't understand enough about URL's to know how to guarantee a non-null refType
-	// so the best we can do is make sure that the results is what's specified for that case.
+        // I don't understand enough about URL's to know how to guarantee a non-null refType
+        // so the best we can do is make sure that the results is what's specified for that case.
 
-	String contentType = gds.getContentType();	// API TEST
-	if (refType == null){
-	    if (!"application/octet-stream".equals(contentType))
-			return Status.failed("URLDataSourceTest failed: getContentType() should be application/octet-stream");
-	} else {
-	    if (!contentType.equals(refType))
-			return Status.failed("URLDataSourceTest failed: getContentType() doesn't match");
-	}
-	return Status.passed("getContentType() test succeeded");
-}
+        String contentType = gds.getContentType();    // API TEST
+        if (refType == null) {
+            if (!"application/octet-stream".equals(contentType)) {
+                return Status.failed("URLDataSourceTest failed: getContentType() should be application/octet-stream");
+            }
+        } else {
+            if (!contentType.equals(refType)) {
+                return Status.failed("URLDataSourceTest failed: getContentType() doesn't match");
+            }
+        }
+        return Status.passed("getContentType() test succeeded");
+    }
 
-@Test
-public void testGetContentTypeTest2() throws MalformedURLException, IOException
-{
-    Status s = getContentTypeTest2();
-    assertEquals(Status.PASSED, s.getType(), "Status " + s);
-}
+    @Test
+    public void testGetContentTypeTest2() throws MalformedURLException, IOException {
+        Status s = getContentTypeTest2();
+        assertEquals(Status.PASSED, s.getType(), "Status " + s);
+    }
 
-public Status getContentTypeTest2()   throws IOException, MalformedURLException
-{
-	URL badURL = new URL(badURLSpec);
-	URLDataSource bds = new URLDataSource(badURL);
+    public Status getContentTypeTest2() throws IOException, MalformedURLException {
+        URL badURL = new URL(badURLSpec);
+        URLDataSource bds = new URLDataSource(badURL);
 
-	if (!badURL.equals(bds.getURL()))
-		return Status.failed("URLDataSourceTest for bad url failed: getURL didn't match initializer");
-	
-	String urlName = badURL.getFile();
-	String dsName = bds.getName();
+        if (!badURL.equals(bds.getURL())) {
+            return Status.failed("URLDataSourceTest for bad url failed: getURL didn't match initializer");
+        }
 
-	if (urlName == null) {
-	    if (dsName != null)
-		return Status.failed("URLDataSourceTest failed: getName() != URL.getFile()");
-	} else if (!urlName.equals(dsName)){
-	    return Status.failed("URLDataSourceTest failed: getName() != URL.getFile()");
-	}
+        String urlName = badURL.getFile();
+        String dsName = bds.getName();
 
-    	URLConnection uconn = null;
-	try {
-		uconn = badURL.openConnection();
-	}catch(IOException ioex){
-	}
+        if (urlName == null) {
+            if (dsName != null) {
+                return Status.failed("URLDataSourceTest failed: getName() != URL.getFile()");
+            }
+        } else if (!urlName.equals(dsName)) {
+            return Status.failed("URLDataSourceTest failed: getName() != URL.getFile()");
+        }
 
-	String refType = null;
-	if (uconn != null)
-		refType = uconn.getContentType();
+        URLConnection uconn = null;
+        try {
+            uconn = badURL.openConnection();
+        } catch (IOException ioex) {
+        }
 
-	String contentType = bds.getContentType();	// API TEST
-	if (refType == null){
-	    if (!"application/octet-stream".equals(contentType))
-			return Status.failed("URLDataSourceTest for bad URL failed: getContentType() should be application/octet-stream");
-	} else {
-	    if (!contentType.equals(refType))
-			return Status.failed("URLDataSourceTest for bad URL failed: getContentType() doesn't match");
-	}
-	return Status.passed("getContentType() test succeeded");
-}
+        String refType = null;
+        if (uconn != null) {
+            refType = uconn.getContentType();
+        }
+
+        String contentType = bds.getContentType();    // API TEST
+        if (refType == null) {
+            if (!"application/octet-stream".equals(contentType)) {
+                return Status.failed("URLDataSourceTest for bad URL failed: getContentType() should be application/octet-stream");
+            }
+        } else {
+            if (!contentType.equals(refType)) {
+                return Status.failed("URLDataSourceTest for bad URL failed: getContentType() doesn't match");
+            }
+        }
+        return Status.passed("getContentType() test succeeded");
+    }
 
 }

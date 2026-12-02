@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation.
  * Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
  *
  * This program and the accompanying materials are made available under the
@@ -25,44 +26,44 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/** CommandMap is an abstract class. The main functional testing is in the only
- *  provided concrete implementation, MailcapCommandMap, done separately.<p>
- *  We first get default CommandMap object then using it call setDefaultCommandMap()
- *  with CommandMap/Null object parameter and if these operation is successfull
- *  then this testcase passes otherwise it fails.
+/**
+ * CommandMap is an abstract class. The main functional testing is in the only provided concrete implementation,
+ * MailcapCommandMap, done separately.<p> We first get default CommandMap object then using it call
+ * setDefaultCommandMap() with CommandMap/Null object parameter and if these operation is successfull then this testcase
+ * passes otherwise it fails.
  */
 
-public class setDefaultCommandMap_Test
-{
+public class setDefaultCommandMap_Test {
     @Test
-    public void run()
-    {
+    public void run() {
         Status s = test();
         assertEquals(Status.PASSED, s.getType(), "Status " + s);
     }
 
-	public Status test()
-	{
-		// does getDefaultCommandMap return a MailcapCommandMap?
-		CommandMap lCommandMap = CommandMap.getDefaultCommandMap();
+    public Status test() {
+        // does getDefaultCommandMap return a MailcapCommandMap?
+        CommandMap lCommandMap = CommandMap.getDefaultCommandMap();
 
-		if (!(lCommandMap instanceof MailcapCommandMap))
-	    	    return Status.failed("getDefaultCommandMap() did not return MailcapCommandMap");
-	 
-		// Does setDefaultCommandMap work?   
-		lCommandMap = new TestCommandMap(null);
-		CommandMap.setDefaultCommandMap(lCommandMap);	// API TEST
+        if (!(lCommandMap instanceof MailcapCommandMap)) {
+            return Status.failed("getDefaultCommandMap() did not return MailcapCommandMap");
+        }
 
-		if (!lCommandMap.equals(CommandMap.getDefaultCommandMap()))
-		    return Status.failed("getDefaultCommandMap failed to return CommandMap provided in setDefaultCommandMap");
+        // Does setDefaultCommandMap work?
+        lCommandMap = new TestCommandMap(null);
+        CommandMap.setDefaultCommandMap(lCommandMap);    // API TEST
 
-		// Does setDefaultCommandMap(null) reset the default?
-		CommandMap.setDefaultCommandMap(null);		// API TEST
-		lCommandMap = CommandMap.getDefaultCommandMap();
+        if (!lCommandMap.equals(CommandMap.getDefaultCommandMap())) {
+            return Status.failed("getDefaultCommandMap failed to return CommandMap provided in setDefaultCommandMap");
+        }
 
-		if (!(lCommandMap instanceof MailcapCommandMap))
-		    return Status.failed("setDefaultCommandMap(null) didn't reset default to MailcapCommandMap");
+        // Does setDefaultCommandMap(null) reset the default?
+        CommandMap.setDefaultCommandMap(null);        // API TEST
+        lCommandMap = CommandMap.getDefaultCommandMap();
 
-		return Status.passed("setDefaultCommandMap Test succeeded");
-	}
+        if (!(lCommandMap instanceof MailcapCommandMap)) {
+            return Status.failed("setDefaultCommandMap(null) didn't reset default to MailcapCommandMap");
+        }
+
+        return Status.passed("setDefaultCommandMap Test succeeded");
+    }
 }
