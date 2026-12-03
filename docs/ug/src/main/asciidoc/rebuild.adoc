@@ -1,0 +1,5 @@
+= Appendix B: Rebuild Rules
+
+== B Rebuild Rules
+
+Appendix B is not used for the {TechnologyShortName} TCK.

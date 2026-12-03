@@ -1,12 +1,4 @@
-type=page
-status=published
-title=Procedure for Certification
-next=install.html
-prev=intro.html
-~~~~~~
-include::attributes.conf[]
-Procedure for Certification
-===========================
+= Procedure for Certification
 
 [[GBFSN]]
 
@@ -198,7 +190,6 @@ the Maintenance Lead as applicable to a given Version of the Technology.
 |Version |A release of the Technology, as produced through the
 Jakarta EE Specification Process (JESP).
 
-include::defns.inc[]
 |=======================================================================
 
 
@@ -298,8 +289,6 @@ compliance.
 
 *{techID}9* The functional programmatic behavior of any binary class or
 interface must be that defined by the Specifications.
-
-include::rules.inc[]
 
 [[CJAIIBDJ]][[test-appeals-process]]
 

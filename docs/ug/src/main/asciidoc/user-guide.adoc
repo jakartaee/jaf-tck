@@ -1,6 +1,20 @@
+//
+// Copyright (c) 2026 Contributors to the Eclipse Foundation
+//
+
+= Jakarta Activation TCK User's Guide
+:doctype: book
+:toc: left
+:toclevels: 3
+:sectanchors:
+ifdef::backend-pdf[]
+:pagenums:
+:numbered:
+:title-logo-image: image:jakarta_ee_logo_schooner_color_stacked_default.png[pdfwidth=4.25in,align=right]
+endif::[]
 :TechnologyFullName: Jakarta Activation
 :TechnologyShortName: Activation
-:LegacyAcronym: JAF		   
+:LegacyAcronym: JAF
 :TechnologyVersion: 2.1
 :TechnologyRI: Eclipse Angus - Angus Activation
 :TechnologyRIURL: https://projects.eclipse.org/projects/ee4j.angus
@@ -8,14 +22,6 @@
 :TCKInquiryList: mailto:activation-tck-dev@eclipse.org[activation-tck-dev@eclipse.org]
 :SpecificationInquiryList: mailto:activation-dev@eclipse.org[activation-dev@eclipse.org]
 :techID: Activation
-// Define this attribute (uncomment it) if the TCK includes no API tests.  (Rare.)
-// :no-api-tests:
-// Define this attribute (uncomment it) if the TCK includes end-to-end tests.
-// :end-to-end-tests:
-// Define this attribute (uncomment it) if subsets of the API are allowed.
-// (Common Annotations only)
-// :subset-allowed:
-//
 // The environment variable used to specify the home directory
 // for the technology.  Used in config.inc.
 :TechnologyHomeEnv: JARPATH
@@ -32,5 +38,23 @@
 :sigTestDirectoryExample: <TS_HOME>/tests
 :singleTestDirectoryExample: <TS_HOME>/tests/api/javasoft/sqe/tests/jakarta/activation/ActivationDataFlavor
 :subsetTestDirectoryExample: <TS_HOME>/tests/api/javasoft/sqe/tests/jakarta/activation/CommandMap
-// Define this attribute (uncomment it) if the TCK needs the rebuild appendix.
-// :rebuild:
+
+include::title.adoc[]
+
+include::preface.adoc[]
+
+include::intro.adoc[]
+
+include::rules.adoc[]
+
+include::install.adoc[]
+
+include::config.adoc[]
+
+include::using.adoc[]
+
+include::debug.adoc[]
+
+include::faq.adoc[]
+
+include::rebuild.adoc[]
