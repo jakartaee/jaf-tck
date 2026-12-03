@@ -18,34 +18,21 @@ package javasoft.sqe.tests.jakarta.activation.Pluggability;
 
 import java.io.IOException;
 
-import com.sun.javatest.Status;
-import com.sun.javatest.lib.MultiTest;
-
 import jakarta.activation.MailcapCommandMap;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 /**
  * Checks that a custom implementation of MailcapRegistryProvider can be loaded by SPI added
  * for JAF 2.1.
  */
-public class MailcapRegistryProvider_Test extends MultiTest {
+public class MailcapRegistryProvider_Test {
 
-    public static void main(String argv[]) {
-        MailcapRegistryProvider_Test lTest = new MailcapRegistryProvider_Test();
-        Status lStatus = lTest.test();
-        lStatus.exit();
-    }
-
-    public Status test() {
-        try {
-            MailcapCommandMap mailcap = new MailcapCommandMap("MailcapRegistryProvider_Test");
-            if (mailcap.getMimeTypes() != null && mailcap.getMimeTypes()[0].equals("MIME/Pluggability_Test")) {
-                return Status.passed("com.sun.ts.tests.activation.provider.MyMailcapRegistryProvider was loaded correctly");
-            } else {
-                return Status.failed("com.sun.ts.tests.activation.provider.MyMailcapRegistryProvider was NOT loaded");
-            }
-        } catch (IOException e) {
-            return Status.failed(e.getMessage());
-        }
+    @Test
+    public void test() throws IOException {
+        MailcapCommandMap mailcap = new MailcapCommandMap("MailcapRegistryProvider_Test");
+        assertArrayEquals(new String[] {"MIME/Pluggability_Test"}, mailcap.getMimeTypes());
     }
 
 }
