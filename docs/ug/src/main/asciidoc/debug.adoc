@@ -1,12 +1,4 @@
-type=page
-status=published
-title=Debugging Test Problems
-next=faq.html
-prev=using.html
-~~~~~~
-include::attributes.conf[]
-Debugging Test Problems
-=======================
+= Debugging Test Problems
 
 [[GBFUV]]
 
@@ -157,7 +149,7 @@ may view the individual test results of a batch run in the JavaTest
 Summary window, but there are also a wide range of HTML report files
 that you can view in the JavaTest ReportBrowser or in the external
 browser or your choice following a test run. See
-link:using.html#GBFVK[Section 5.5, "Test Reports,"] for more information.
+link:#GBFVK[Section 5.5, "Test Reports,"] for more information.
 
 [[GBFYF]][[configuration-failures]]
 
@@ -170,5 +162,3 @@ run immediately and start viewing individual test output. However, in
 the case of full-scale launching problems where no tests are actually
 processed, report files are usually not created (though sometimes a
 small `harness.trace` file in the report directory is written).
-
-include::debug-tips.inc[]

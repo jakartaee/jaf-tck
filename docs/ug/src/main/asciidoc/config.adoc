@@ -1,12 +1,4 @@
-type=page
-status=published
-title=Setup and Configuration
-next=using.html
-prev=install.html
-~~~~~~
-include::attributes.conf[]
-Setup and Configuration
-=======================
+= Setup and Configuration
 
 [[GBFVV]]
 
@@ -28,10 +20,10 @@ those vendors for specific TCK setup and operational guidance.
 This chapter describes how to set up the {TechnologyShortName} TCK and
 JavaTest harness software. Before proceeding with the instructions in
 this chapter, be sure to install all required software, as described in
-link:install.html#GBFTP[Chapter 3, "Installation."]
+link:#GBFTP[Chapter 3, "Installation."]
 
 After completing the instructions in this chapter, proceed to
-link:using.html#GBFWO[Chapter 5, "Executing Tests,"] for instructions on
+link:#GBFWO[Chapter 5, "Executing Tests,"] for instructions on
 running the {TechnologyShortName} TCK.
 
 [[GBFVU]][[configuring-your-environment-to-run-the-tck-against-the-compatible-implementation]]
@@ -157,7 +149,7 @@ link:#GBFWG[Section 4.5, "Using the JavaTest Harness Configuration
 GUI."]
 * In JavaTest batch mode, from the command line in your shell
 environment; if using this method, please proceed directly to
-link:using.html#GBFWO[Chapter 5, "Executing Tests."]
+link:#GBFWO[Chapter 5, "Executing Tests."]
 
 [[GBFWG]][[using-the-javatest-harness-configuration-gui]]
 
@@ -181,7 +173,7 @@ environment.  This section covers the following topics:
 It is only necessary to proceed with this section if you want to run the
 JavaTest harness in GUI mode. If you plan to run the JavaTest harness in
 command-line mode, skip the remainder of this chapter, and continue with
-link:using.html#GBFWO[Chapter 5, "Executing Tests."]
+link:#GBFWO[Chapter 5, "Executing Tests."]
 
 =======================================================================
 
@@ -267,8 +259,8 @@ be stored.
 Note that you only need to complete all these steps the first time you
 start the JavaTest test harness. After you complete these steps, you can
 either run all of the tests by completing the steps in
-link:using.html#GBFUZ[Section 5.1, "Starting JavaTest,"] or run a subset
-of the tests by completing the steps in link:using.html#GBFWM[Section
+link:#GBFUZ[Section 5.1, "Starting JavaTest,"] or run a subset
+of the tests by completing the steps in link:#GBFWM[Section
 5.2, "Running a Subset of the Tests."]
 
 1.  Change to the `<TS_HOME>` directory and start the JavaTest test

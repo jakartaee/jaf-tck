@@ -1,12 +1,4 @@
-type=page
-status=published
-title=Introduction
-next=rules.html
-prev=preface.html
-~~~~~~
-include::attributes.conf[]
-Introduction
-============
+= Introduction
 
 [[GBFOW]]
 
@@ -75,7 +67,7 @@ level playing field for all Jakarta platform ports.
 Compatibility criteria for all technology implementations are embodied
 in the TCK Compatibility Rules that apply to a specified technology.
 Each TCK tests for adherence to these Rules as described in
-link:rules.html#GBFSN[Chapter 2, "Procedure for Certification."]
+link:#GBFSN[Chapter 2, "Procedure for Certification."]
 
 [[GBFPW]][[tck-overview]]
 
@@ -212,7 +204,7 @@ features:
 
 To run tests using the JavaTest harness, you specify which tests in the
 test suite to run, how to run them, and where to put the results as
-described in link:config.html#GBFVV[Chapter 4, "Setup and
+described in link:#GBFVV[Chapter 4, "Setup and
 Configuration."]
 
 [[GBFRA]][[tck-compatibility-test-suite]]
@@ -290,7 +282,7 @@ based on a particular file system behavior, and so on) may be excluded.
 
 Vendors are not permitted to alter or modify Exclude Lists. Changes to
 an Exclude List can only be made by using the procedure described in
-link:rules.html#CJAJEAEI[Section 2.3.1, "TCK Test Appeals Steps."]
+link:#CJAJEAEI[Section 2.3.1, "TCK Test Appeals Steps."]
 
 =======================================================================
 
@@ -303,9 +295,7 @@ link:rules.html#CJAJEAEI[Section 2.3.1, "TCK Test Appeals Steps."]
 You need to set several variables in your test environment, modify
 properties in the +{jteFileName}+ file, and then use the JavaTest
 harness to configure and run the {TechnologyShortName} tests, as described in
-link:config.html#GBFVV[Chapter 4, "Setup and Configuration."]
-
-include::intro.inc[]
+link:#GBFVV[Chapter 4, "Setup and Configuration."]
 
 [[GBFQW]][[getting-started-with-the-tck]]
 
@@ -328,21 +318,20 @@ guide.
 
 1.  Make sure that the following software has been correctly installed
 on the system hosting the JavaTest harness:
-include::req-software.inc[]
 * Java SE {SEversion}
 * Apache Ant {AntVersion}
 * A CI for {TechnologyShortName} {TechnologyVersion}. One example is {TechnologyRI}.
 * {TechnologyShortName} TCK version {TechnologyVersion}
 * The {TechnologyShortName} {TechnologyVersion} Vendor Implementation (VI) +
 See the documentation for each of these software applications for
-installation instructions. See link:install.html#GBFTP[Chapter 3,
+installation instructions. See link:#GBFTP[Chapter 3,
 "Installation,"] for instructions on installing the {TechnologyShortName} TCK.
 2.  Set up the {TechnologyShortName} TCK software. +
-See link:config.html#GBFVV[Chapter 4, "Setup and Configuration,"] for
+See link:#GBFVV[Chapter 4, "Setup and Configuration,"] for
 details about the following steps.
   a.  Set up your shell environment.
   b.  Modify the required properties in the +{jteFileName}+ file.
   c.  Configure the JavaTest harness.
 3.  Test the {TechnologyShortName} {TechnologyVersion} implementation. +
 Test the {TechnologyShortName} implementation installation by running
-the test suite.  See link:using.html#GBFWO[Chapter 5, "Executing Tests."]
+the test suite.  See link:#GBFWO[Chapter 5, "Executing Tests."]

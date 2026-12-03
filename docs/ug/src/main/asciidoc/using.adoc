@@ -1,12 +1,4 @@
-type=page
-status=published
-title=Executing Tests
-next=debug.html
-prev=config.html
-~~~~~~
-include::attributes.conf[]
-Executing Tests
-===============
+= Executing Tests
 
 [[GBFWO]]
 
@@ -34,14 +26,14 @@ This chapter includes the following topics:
 
 The instructions in this chapter assume that you have installed and
 configured your test environment as described in
-link:install.html#GBFTP[Chapter 3, "Installation,"] and
-link:config.html#GBFVV[Chapter 4, "Setup and Configuration,"],
+link:#GBFTP[Chapter 3, "Installation,"] and
+link:#GBFVV[Chapter 4, "Setup and Configuration,"],
 respectively.
 
 =======================================================================
 
 ifdef::rebuild[]
-As explained in link:rebuild.html#GCLIZ[Appendix B, "Packaging the
+As explained in link:#GCLIZ[Appendix B, "Packaging the
 Test Applications in Servlet-Compliant WAR
 Files With VI-Specific Information,"] the {TechnologyShortName} TCK
 introduces the concept of repackaging the TCK tests.
@@ -184,10 +176,10 @@ Implementation are successful operating with other compatible implementations, a
 compatibility testing against the Vendor and Compatible Implementations.
 
 1.  Verify that you have followed the configuration instructions in
-link:config.html#GBFVU[Section 4.1, "Configuring Your Environment to Run
+link:#GBFVU[Section 4.1, "Configuring Your Environment to Run
 the TCK Against the Compatible Implementation."]
 2.  If required, verify that you have completed the steps in
-link:config.html#GCLIW[Section 4.3.2, "Deploying the Prebuilt Archives."]
+link:#GCLIW[Section 4.3.2, "Deploying the Prebuilt Archives."]
 3.  Run the tests, as described in link:#GBFUZ[Section 5.1, "Starting
 JavaTest,"] and, if desired, link:#GBFWM[Section 5.2, "Running a Subset
 of the Tests."]
@@ -201,10 +193,10 @@ This test scenario is one of the compatibility test phases that all
 Vendors must pass.
 
 1.  Verify that you have followed the configuration instructions in
-link:config.html#GCLHU[Section 4.2, "Configuring Your Environment to
+link:#GCLHU[Section 4.2, "Configuring Your Environment to
 Repackage and Run the TCK Against the Vendor Implementation."]
 2.  If required, verify that you have completed the steps in
-link:config.html#GCLIL[Section 4.3.3, "Deploying the
+link:#GCLIL[Section 4.3.3, "Deploying the
 Test Applications Against the Vendor Implementation."]
 3.  Run the tests, as described in link:#GBFUZ[Section 5.1, "Starting
 JavaTest,"] and, if desired, link:#GBFWM[Section 5.2, "Running a Subset
@@ -318,6 +310,3 @@ The selected report set is opened in the JavaTest ReportBrowser.
 
 Use the Web browser of your choice to view the `report.html` file in the
 report directory you specified from the command line or in +{jteFileName}+.
-
-include::using.inc[]
-
