@@ -48,7 +48,7 @@
                         <dependency>jakarta.activation:jakarta.activation-tck-tests-pluggability</dependency>
                     </dependenciesToScan>
                     <trimStackTrace>false</trimStackTrace>
-                    <failIfNoTests>false</failIfNoTests>
+                    <failIfNoTests>true</failIfNoTests>
                 </configuration>
             </plugin>
         </plugins>

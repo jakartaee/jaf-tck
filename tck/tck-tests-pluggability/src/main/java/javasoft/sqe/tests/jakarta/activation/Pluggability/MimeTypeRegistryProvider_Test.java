@@ -18,34 +18,21 @@ package javasoft.sqe.tests.jakarta.activation.Pluggability;
 
 import java.io.IOException;
 
-import com.sun.javatest.Status;
-import com.sun.javatest.lib.MultiTest;
-
 import jakarta.activation.MimetypesFileTypeMap;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Checks that a custom implementation of MimeTypeRegistryProvider can be loaded by SPI added
  * for JAF 2.1.
  */
-public class MimeTypeRegistryProvider_Test extends MultiTest {
+public class MimeTypeRegistryProvider_Test {
 
-    public static void main(String argv[]) {
-        MimeTypeRegistryProvider_Test lTest = new MimeTypeRegistryProvider_Test();
-        Status lStatus = lTest.test();
-        lStatus.exit();
-    }
-
-    public Status test() {
-        try {
-            MimetypesFileTypeMap mimetypes = new MimetypesFileTypeMap("MimeTypeRegistryProvider_Test");
-            if ("MIMEType/Pluggability_Test".equals(mimetypes.getContentType("anything.anything"))) {
-                return Status.passed("com.sun.ts.tests.activation.provider.MyMimeTypeRegistryProvider was loaded correctly");
-            } else {
-                return Status.failed("com.sun.ts.tests.activation.provider.MyMimeTypeRegistryProvider was NOT loaded");
-            }
-        } catch (IOException e) {
-            return Status.failed(e.getMessage());
-        }
+    @Test
+    public void test() throws IOException {
+        MimetypesFileTypeMap mimetypes = new MimetypesFileTypeMap("MimeTypeRegistryProvider_Test");
+        assertEquals("MIMEType/Pluggability_Test", mimetypes.getContentType("anything.anything"));
     }
 
 }

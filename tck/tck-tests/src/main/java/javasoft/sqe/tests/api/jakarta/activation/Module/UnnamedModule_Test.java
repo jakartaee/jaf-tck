@@ -15,12 +15,17 @@
  */
 package javasoft.sqe.tests.api.jakarta.activation.Module;
 
+import java.util.ServiceLoader;
+
 import jakarta.activation.DataSource;
+import jakarta.activation.MimetypesFileTypeMap;
+import jakarta.activation.spi.MimeTypeRegistryProvider;
 
 import com.sun.javatest.Status;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 /**
  * Verify that API on module path is able to find and use an implementation, which is provided on the classpath.
@@ -33,6 +38,10 @@ public class UnnamedModule_Test {
     public void test() {
         Status s = run();
         assertEquals(Status.PASSED, s.getType(), "Status " + s);
+
+        MimeTypeRegistryProvider provider = ServiceLoader.load(MimeTypeRegistryProvider.class).findFirst().orElseThrow();
+        assertFalse(provider.getClass().getModule().isNamed());
+        assertEquals("text/plain", new MimetypesFileTypeMap().getContentType("file.txt"));
     }
 
     public Status run() {

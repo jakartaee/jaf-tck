@@ -16,17 +16,19 @@
 
 package javasoft.sqe.tests.api.jakarta.activation.sigtest;
 
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
+import static java.nio.file.StandardCopyOption.REPLACE_EXISTING;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -35,7 +37,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 public class SignatureTest extends com.sun.tdk.signaturetest.SignatureTest {
 
-    private static final String SIG_FILE_NAME = System.getProperty("sigtest", "/jakarta.activation_2.0_java_11.sig");
+    private static final String SIG_FILE_NAME = System.getProperty("sigtest", "/jakarta.activation_2.2.sig");
     private static final String[] EXCLUDE_CLASSES = {
             "java.util.Map",
             "java.lang.Object",
@@ -58,24 +60,29 @@ public class SignatureTest extends com.sun.tdk.signaturetest.SignatureTest {
 
     @Test
     public void test() throws IOException {
-        File file = new File(System.getProperty("java.io.tmpdir") + SIG_FILE_NAME);
-        file.deleteOnExit();
+        Path file = Files.createTempFile("jakarta-activation-", ".sig");
         try (InputStream inputStream = SignatureTest.class.getResourceAsStream(SIG_FILE_NAME)) {
-            Files.copy(inputStream, file.toPath());
+            assertNotNull(inputStream, "Missing signature resource " + SIG_FILE_NAME);
+            Files.copy(inputStream, file, REPLACE_EXISTING);
+            checkSignature(file);
+        } finally {
+            Files.deleteIfExists(file);
         }
+    }
+
+    private void checkSignature(Path file) throws IOException {
         List<String> commands = new ArrayList<>();
         commands.add("-Package");
-        commands.add("jakarta.mail");
+        commands.add("jakarta.activation");
         commands.add("-FileName");
-        commands.add(file.getAbsolutePath());
+        commands.add(file.toString());
         for (String exclude : EXCLUDE_CLASSES) {
             commands.add("-IgnoreJDKClass");
             commands.add(exclude);
         }
         try (StringWriter out = new StringWriter(); PrintWriter writer = new PrintWriter(out, true)) {
             run(commands.toArray(new String[0]), writer, null);
-            boolean status = isPassed();
-            assertTrue(status, () -> SIG_FILE_NAME + "\n" + out.toString());
+            assertTrue(isPassed(), () -> SIG_FILE_NAME + "\n" + out);
         }
     }
 
