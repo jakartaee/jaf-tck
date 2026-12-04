@@ -15,10 +15,10 @@ endif::[]
 :TechnologyFullName: Jakarta Activation
 :TechnologyShortName: Activation
 :LegacyAcronym: JAF
-:TechnologyVersion: 2.1
+:TechnologyVersion: 2.2
 :TechnologyRI: Eclipse Angus - Angus Activation
 :TechnologyRIURL: https://projects.eclipse.org/projects/ee4j.angus
-:SpecificationURL: https://jakarta.ee/specifications/activation/2.1/
+:SpecificationURL: https://jakarta.ee/specifications/activation/2.2/
 :TCKInquiryList: mailto:activation-tck-dev@eclipse.org[activation-tck-dev@eclipse.org]
 :SpecificationInquiryList: mailto:activation-dev@eclipse.org[activation-dev@eclipse.org]
 :techID: Activation
@@ -26,14 +26,14 @@ endif::[]
 // for the technology.  Used in config.inc.
 :TechnologyHomeEnv: JARPATH
 // Java SE version required.
-:SEversion: 11+
+:SEversion: 17+
 :AntVersion: 1.10.6+
-:JakartaEEVersion: 10
+:JakartaEEVersion: 12
 :JavaTestVersion: 5.0
 :jteFileName: <TS_HOME>/lib/ts.jte
 :jtePluggabilityFileName: <TS_HOME>/lib/ts.pluggability.jte
 :jtxFileName: <TS_HOME>/lib/ts.jtx
-:TCKPackageName: jakarta-activation-tck-2.1.2.zip
+:TCKPackageName: jakarta-activation-tck-2.2.0.zip
 // Directory names used in examples in using.adoc.
 :sigTestDirectoryExample: <TS_HOME>/tests
 :singleTestDirectoryExample: <TS_HOME>/tests/api/javasoft/sqe/tests/jakarta/activation/ActivationDataFlavor
