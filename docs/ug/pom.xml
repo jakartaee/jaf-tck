@@ -29,8 +29,8 @@
     <groupId>jakarta.activation-tck</groupId>
     <artifactId>jakarta.activation-tck-userguide</artifactId>
     <packaging>pom</packaging>
-    <version>2.1.2-SNAPSHOT</version>
-    <name>Eclipse Foundation Technology Compatibility Kit User's Guide for Jakarta Activation Framework 2.1 for Jakarta EE, Release 2.1</name>
+    <version>2.2.0-SNAPSHOT</version>
+    <name>Eclipse Foundation Technology Compatibility Kit User's Guide for Jakarta Activation Framework 2.2 for Jakarta EE, Release 2.2</name>
 
     <properties>
         <site.output.dir>${project.build.directory}/staging</site.output.dir>
