@@ -148,9 +148,9 @@
                         <SigTestVersion>2.7.0</SigTestVersion>
                         <excludeListFileName>docs/TCK_Excludes.md</excludeListFileName>
                         <TCKPackageName>jakarta-activation-tck-2.2.0.zip</TCKPackageName>
-                        <sigTestExample>javasoft.sqe.tests.api.jakarta.activation.sigtest.SignatureTest</sigTestExample>
-                        <singleTestExample>javasoft.sqe.tests.api.jakarta.activation.ActivationDataFlavor.normalizeMimeType_Test</singleTestExample>
-                        <subsetTestDirectoryExample>javasoft.sqe.tests.api.jakarta.activation.CommandMap.*</subsetTestDirectoryExample>
+                        <sigTestExample>ee.jakarta.tck.activation.sigtest.SignatureTest</sigTestExample>
+                        <singleTestExample>ee.jakarta.tck.activation.ActivationDataFlavor.normalizeMimeType_Test</singleTestExample>
+                        <subsetTestDirectoryExample>ee.jakarta.tck.activation.CommandMap.*</subsetTestDirectoryExample>
                     </attributes>
                     <resources>
                         <resource>
