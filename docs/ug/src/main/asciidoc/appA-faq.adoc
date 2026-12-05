@@ -1,0 +1,20 @@
+[appendix]
+[#a-frequently-asked-questions]
+== Frequently Asked Questions
+
+This appendix contains the following questions.
+
+* <<GBFWU,What would cause tests to be added to the exclude list?>>
+
+[[GBFWU,a.1-what-would-cause-tests-be-added-to-the-exclude-list]]
+=== What would cause tests to be added to the exclude list?
+
+The exclude file ({excludeListFileName}) contains all tests that are not
+required to be run. The following is a list of reasons for a test to be
+included in the Exclude List:
+
+* An error in a Compatible Implementation that does not allow the test to
+execute properly has been discovered.
+* An error in the specification that was used as the basis of the test
+has been discovered.
+* An error in the test has been discovered.

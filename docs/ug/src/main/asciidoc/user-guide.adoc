@@ -3,58 +3,28 @@
 //
 
 = Jakarta Activation TCK User's Guide
+:authors: Jakarta Activation Team, https://projects.eclipse.org/projects/ee4j.jaf
+:email: https://dev.eclipse.org/mailman/listinfo/jaf-dev
+:version-label!:
 :doctype: book
-:toc: left
-:toclevels: 3
-:sectanchors:
-ifdef::backend-pdf[]
-:pagenums:
-:numbered:
-:title-logo-image: image:jakarta_ee_logo_schooner_color_stacked_default.png[pdfwidth=4.25in,align=right]
-endif::[]
-:TechnologyFullName: Jakarta Activation
-:TechnologyShortName: Activation
-:LegacyAcronym: JAF
-:TechnologyVersion: 2.2
-:TechnologyRI: Eclipse Angus - Angus Activation
-:TechnologyRIURL: https://projects.eclipse.org/projects/ee4j.angus
-:SpecificationURL: https://jakarta.ee/specifications/activation/2.2/
-:TCKInquiryList: mailto:activation-tck-dev@eclipse.org[activation-tck-dev@eclipse.org]
-:SpecificationInquiryList: mailto:activation-dev@eclipse.org[activation-dev@eclipse.org]
-:techID: Activation
-// The environment variable used to specify the home directory
-// for the technology.  Used in config.inc.
-:TechnologyHomeEnv: JARPATH
-// Java SE version required.
-:SEversion: 17+
-:AntVersion: 1.10.6+
-:JakartaEEVersion: 12
-:JavaTestVersion: 5.0
-:jteFileName: <TS_HOME>/lib/ts.jte
-:jtePluggabilityFileName: <TS_HOME>/lib/ts.pluggability.jte
-:jtxFileName: <TS_HOME>/lib/ts.jtx
-:TCKPackageName: jakarta-activation-tck-2.2.0.zip
-// Directory names used in examples in using.adoc.
-:sigTestDirectoryExample: <TS_HOME>/tests
-:singleTestDirectoryExample: <TS_HOME>/tests/api/javasoft/sqe/tests/jakarta/activation/ActivationDataFlavor
-:subsetTestDirectoryExample: <TS_HOME>/tests/api/javasoft/sqe/tests/jakarta/activation/CommandMap
+:license: Eclipse Foundation Specification License v1.0
 
+:sectnums!:
 include::title.adoc[]
 
 include::preface.adoc[]
 
-include::intro.adoc[]
+:sectnums:
+include::ch01-intro.adoc[]
 
-include::rules.adoc[]
+include::ch02-rules.adoc[]
 
-include::install.adoc[]
+include::ch03-install.adoc[]
 
-include::config.adoc[]
+include::ch04-config.adoc[]
 
-include::using.adoc[]
+include::ch05-using.adoc[]
 
-include::debug.adoc[]
+include::ch06-debug.adoc[]
 
-include::faq.adoc[]
-
-include::rebuild.adoc[]
+include::appA-faq.adoc[]
