@@ -1,18 +1,8 @@
-/activation-tck-*.zip
-/classes*/
-/docs/javadocs/
-/version
-bundles/
-
 target/
-/bin/
 
 .settings/
 .classpath
 .project
-JTreport*/
-JTwork/
 .idea
-.m2
 
 *.iml
