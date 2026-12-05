@@ -1,0 +1,205 @@
+[[GBFVV,setup-and-configuration]]
+== Setup and Configuration
+
+[NOTE]
+====
+The Jakarta EE Specification allows multiple compatible implementations. As additional implementations become available, consult the relevant project or product documentation provided by their vendors for specific TCK setup and operational guidance.
+====
+
+This chapter describes how to set up the {TechnologyShortName} TCK.
+Before proceeding with the instructions in
+this chapter, be sure to install all required software, as described in
+<<GBFTP,Chapter 3, "Installation">>.
+
+After completing the instructions in this chapter, proceed to
+<<GBFWO,Chapter 5, "Executing Tests">> for instructions on
+running the {TechnologyShortName} TCK.
+
+[NOTE]
+====
+The {TechnologyShortName} TCK does not depend on any particular build
+tool to run the tests. It will be convenient and advisable to create an
+Apache Maven project to set up and run the TCK.
+This chapter will henceforth use instructions and steps to provide setup
+with Apache Maven as a build tool.
+====
+
+[NOTE]
+=======================================================================
+Throughout this document, variables enclosed in angle brackets must be replaced with their corresponding values for each platform. For example, `<JAVA_HOME>` becomes `$JAVA_HOME` on MacOS and Linux, and `%JAVA_HOME%` on Windows.
+
+On Windows, replace all forward slashes (`/`) used in the examples with backslashes (`\`). When specifying multiple path entries, use the appropriate path-list separator for your operating system (`;` on Windows and `:` on MacOS and Linux).
+
+On Windows, backslashes in path values specified in any of the following properties must be escaped by preceding each backslash with another backslash. Alternatively, you can use forward slashes (`/`) as path separators.
+
+=======================================================================
+
+[[GBFVU,configuring-your-environment-to-run-the-tck-against-the-reference-implementation]]
+=== Configuring Your Environment to Run the TCK Against the Compatible Implementation
+
+After configuring your environment as described in this section,
+continue with the instructions in <<GBFWO,Chapter 5, "Executing Tests">>.
+
+1.  Set the following environment variables in your shell environment:
+a.  `JAVA_HOME` to the directory in which Java SE {SEversion}+ is installed
+b.  `M2_HOME` to the directory in which the Apache Maven build tool is installed.
+c.  `{TechnologyTCKHomeEnv}` to the directory in which the {TechnologyShortName}
+{TechnologyVersion} TCK has been installed
+d.  `PATH` to include the following directories: `<JAVA_HOME>/bin`,
+and `<M2_HOME>/bin`
+2.  Set the following System properties:
+a. `activation-impl.groupId` property is set to the Maven Group Id of the CI to test.
+b. `activation-impl.artifactId` property is set to the Maven Artifact Id of the CI to test.
+c. `activation-impl.version` property is set to the Maven Version of the CI to test.
+d. `jimage.dir` property is set to extract the Java SE {SEversion}+ modules for running the signature tests.
+
+3. Set the below jars to the classpath
+a. JAR file for the {TechnologyShortName} {TechnologyVersion} API. +
+`jakarta.activation-api.jar`.
+b. JUnit jars ({JunitVersion}+)
+c. `jakarta.tck:sigtest-maven-plugin` ({SigTestVersion}) to run the signature tests.
+d. {TechnologyShortName} TCK tests (`jakarta.activation:jakarta.activation-tck-tests`)
+or {TechnologyShortName} TCK pluggability tests (`jakarta.activation:jakarta.activation-tck-tests-pluggability`)
+depending on which test suite to run.
+
++
+.Example: Apache Maven configuration
+[source,xml,subs="attributes+"]
+----
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>jakarta.activation</groupId>
+                <artifactId>jakarta.activation-tck</artifactId>
+                <version>{TechnologyTCKVersion}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>{JunitVersion}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+    ....
+    <dependencies>
+        <dependency>
+            <groupId>org.eclipse.angus</groupId>
+            <artifactId>angus-activation</artifactId>
+            <version>{TechnologyCIVersion}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.activation</groupId>
+            <artifactId>jakarta.activation-api</artifactId>
+            <version>{TechnologyVIVersion}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.tck</groupId>
+            <artifactId>sigtest-maven-plugin</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.activation</groupId>
+            <artifactId>jakarta.activation-tck-tests</artifactId> <!-- or jakarta.activation-tck-tests-pluggability -->
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+----
++
+
+
+[[GCLHU,configuring-your-environment-to-repackage-and-run-the-tck-against-the-vendor-implementation]]
+=== Configuring Your Environment to Run the TCK Against the Vendor Implementation
+
+After configuring your environment as described in this section,
+continue with the instructions in <<GBFWO,Chapter 5, "Executing Tests">>.
+
+1.  Set the following environment variables in your shell environment:
+a.  `JAVA_HOME` to the directory in which Java SE {SEversion}+ is installed
+b.  `M2_HOME` to the directory in which the Apache Maven build tool is installed.
+c.  `{TechnologyTCKHomeEnv}` to the directory in which the {TechnologyShortName}
+{TechnologyVersion} TCK has been installed
+d.  `PATH` to include the following directories: `<JAVA_HOME>/bin`,
+and `<M2_HOME>/bin`
+2.  Set the following System properties:
+a. `activation-api.groupId` property is set to the Maven Group Id of the VI to test.
+b. `activation-api.artifactId` property is set to the Maven Artifact Id of the VI to test.
+c. `activation-api.version` property is set to the Maven Version of the VI to test.
+d. `jimage.dir` property is set to extract the Java SE {SEversion}+ modules for running the signature tests.
+
+3. Set the below jars to the classpath
+a. JAR file for the {TechnologyShortName} {TechnologyVersion} CI. +
+`angus-activation.jar`.
+b. JUnit jars ({JunitVersion}+)
+c. `jakarta.tck:sigtest-maven-plugin` ({SigTestVersion}) to run the signature tests.
+d. {TechnologyShortName} TCK tests (`jakarta.activation:jakarta.activation-tck-tests`)
+or {TechnologyShortName} TCK pluggability tests (`jakarta.activation:jakarta.activation-tck-tests-pluggability`)
+depending on which test suite to run.
+
++
+.Example: Apache Maven configuration
+[source,xml,subs="attributes+"]
+----
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>jakarta.activation</groupId>
+                <artifactId>jakarta.activation-tck</artifactId>
+                <version>{TechnologyTCKVersion}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>{JunitVersion}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+    ....
+    <dependencies>
+        <dependency>
+            <groupId>org.eclipse.angus</groupId>
+            <artifactId>angus-activation</artifactId>
+            <version>{TechnologyCIVersion}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.tck</groupId>
+            <artifactId>sigtest-maven-plugin</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.activation</groupId>
+            <artifactId>jakarta.activation-tck-tests</artifactId> <!-- or jakarta.activation-tck-tests-pluggability -->
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+----

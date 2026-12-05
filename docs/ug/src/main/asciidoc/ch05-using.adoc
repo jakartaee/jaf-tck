@@ -1,0 +1,145 @@
+[[GBFWO,executing-tests]]
+== Executing Tests
+
+The {TechnologyShortName} TCK uses the JUnit
+framework to execute the tests.
+
+This chapter includes the following topics:
+
+* <<GBFUZ,Starting the Tests>>
+* <<GBFWM,Running a Subset of the Tests>>
+* <<GCLRR,Running the TCK Against another CI>>
+* <<GCLRZ,Running the TCK Against a Vendor's Implementation>>
+* <<GBFVK,Test Reports>>
+
+
+[NOTE]
+=======================================================================
+
+The instructions in this chapter assume that you have installed and
+configured your test environment as described in
+<<GBFTP,Chapter 3, "Installation">> and
+<<GBFVV,Chapter 4, "Setup and Configuration">>,
+respectively.
+
+=======================================================================
+
+[[GBFUZ,starting-javatest]]
+=== Starting the Tests
+
+The {TechnologyShortName} TCK can be run from the command line
+in your shell environment by executing tests from the TCK jar.
+
+
+[NOTE]
+=======================================================================
+
+The `mvn` command referenced in the following
+two procedures and elsewhere in this guide is the Apache Maven
+build tool, which will need to be downloaded separately.
+
+=======================================================================
+
+
+[[to-start-javatest-in-command-line-mode]]
+==== To Run All Tests
+
+To run all tests, enter the following command:
+
+[source,subs="attributes+"]
+----
+cd <{TechnologyTCKHomeEnv}>/bin
+mvn verify
+----
+
+[[GBFWM,running-a-subset-of-the-tests]]
+=== Running a Subset of the Tests
+
+Use the following modes to run a subset of the tests:
+
+* <<GBFWK,Section 5.2.1, "To Run a Single Test">>
+* <<GCMCA,Section 5.2.2, "To Run a Subset of Tests">>
+* <<GCMCU,Section 5.2.3, "To Run Signature Tests">>
+
+
+[[GBFWK,to-run-a-single-test]]
+==== To Run a Single Test
+
+To run a single test, enter the following command:
+
+[source,subs="attributes+"]
+----
+cd <{TechnologyTCKHomeEnv}>/bin
+mvn verify -Dtest={singleTestExample}
+----
+
+[[GCMCA,to-run-a-subset-of-tests]]
+==== To Run a Subset of Tests
+
+To run a subset of tests, enter the following command:
+
+[source,subs="attributes+"]
+----
+cd <{TechnologyTCKHomeEnv}>/bin
+mvn verify -Dtest={subsetTestDirectoryExample}
+----
+
+[[GCMCU,to-run-signature-tests]]
+==== To Run Signature Tests
+
+To run the {TechnologyShortName} TCK Signature Tests, enter the
+following command:
+
+[source,subs="attributes+"]
+----
+cd <{TechnologyTCKHomeEnv}>/bin
+mvn verify -Dtest={sigTestExample}
+----
+
+
+[[GCLRR,running-the-tck-against-the-ri]]
+=== Running the TCK Against another CI
+
+Some test scenarios are designed to ensure that the configuration and deployment of
+all the prebuilt {TechnologyShortName} TCK tests against one Compatible
+Implementation are successful operating with other compatible implementations, and that the TCK is ready for
+compatibility testing against the Vendor and Compatible Implementations.
+
+1.  Verify that you have followed the configuration instructions in
+<<GBFVU,Section 4.1, "Configuring Your Environment to Run
+the TCK Against the Compatible Implementation">>.
+2.  Run the tests, as described in <<GBFUZ,Section 5.1, "Starting
+the Tests">>, and, if desired, <<GBFWM,Section 5.2, "Running a Subset
+of the Tests">>.
+
+.Example:
+[source,subs="attributes+"]
+----
+cd <{TechnologyTCKHomeEnv}>/bin
+mvn verify -Dactivation-impl.groupId=org.eclipse.angus -Dactivation-impl.artifactId=angus-activation -Dactivation-impl.version={TechnologyCIVersion}
+----
+
+[[GCLRZ,running-the-tck-against-a-vendors-implementation]]
+=== Running the TCK Against a Vendor's Implementation
+
+This test scenario is one of the compatibility test phases that all
+Vendors must pass.
+
+1.  Verify that you have followed the configuration instructions in
+<<GCLHU,Section 4.2, "Configuring Your Environment to
+Run the TCK Against the Vendor Implementation">>.
+2.  Run the tests, as described in <<GBFUZ,Section 5.1, "Starting
+the Tests">>, and, if desired, <<GBFWM,Section 5.2, "Running a Subset
+of the Tests">>.
+
+.Example:
+[source,subs="attributes+"]
+----
+cd <{TechnologyTCKHomeEnv}>/bin
+mvn verify -Dactivation-api.groupId=jakarta.json -Dactivation-api.artifactId=jakarta.json-api -Dactivation-api.version={TechnologyVIVersion}
+----
+
+[[GBFVK,test-reports]]
+=== Test Reports
+
+A set of report files is generated for each test run. The reports are stored in the `target` directory, which is created during the test run in the `<{TechnologyTCKHomeEnv}>/bin` directory.
