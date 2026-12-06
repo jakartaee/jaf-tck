@@ -136,7 +136,7 @@ of the Tests">>.
 [source,subs="attributes+"]
 ----
 cd <{TechnologyTCKHomeEnv}>/bin
-mvn verify -Dactivation-api.groupId=jakarta.json -Dactivation-api.artifactId=jakarta.json-api -Dactivation-api.version={TechnologyVIVersion}
+mvn verify -Dactivation-api.groupId=jakarta.activation -Dactivation-api.artifactId=jakarta.activation-api -Dactivation-api.version={TechnologyVIVersion}
 ----
 
 [[GBFVK,test-reports]]

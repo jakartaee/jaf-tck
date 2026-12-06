@@ -1,7 +1,5 @@
-<?xml version="1.0" encoding="iso-8859-1"?>
 <!--
-
-    Copyright (c) 2026 Contributors to the Eclipse Foundation.
+    Copyright (c) 2026 Contributors to the Eclipse Foundation
 
     This program and the accompanying materials are made available under the
     terms of the Eclipse Public License v. 2.0, which is available at
@@ -14,19 +12,4 @@
     https://www.gnu.org/software/classpath/license.html.
 
     SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
-
 -->
-
-<assembly>
-    <id>tck-ug</id>
-    <formats>
-    <format>zip</format>
-    </formats>
-    <baseDirectory>jakarta-activation-tck-ug</baseDirectory>
-    <fileSets>
-        <fileSet>
-            <directory>target/generated-docs</directory>
-            <outputDirectory></outputDirectory>
-        </fileSet>
-    </fileSets>
-</assembly>
