@@ -28,7 +28,7 @@ else
   VERSION=""
   for f in jakarta.activation-tck-*.pom; do
     [[ -e $f ]] || continue
-    VERSION="${f#jakarta.activation-tck-parent-}"
+    VERSION="${f#jakarta.activation-tck-}"
     VERSION="${VERSION%.pom}"
     break
   done
@@ -38,10 +38,12 @@ else
   fi
 fi
 
+API_VERSION="$(grep -m 1 -oE '<activation-api.version>[^<]*</activation-api.version>' "jakarta.activation-tck-$VERSION.pom" | cut -d'>' -f2 | cut -d'<' -f1)"
+
 # Jakarta Activation API jar
 mvn org.apache.maven.plugins:maven-install-plugin:3.2.0:install-file \
--Dfile=jakarta.activation-api-"$VERSION".jar -DgroupId=jakarta.activation \
--DartifactId=jakarta.activation-api -Dversion="$VERSION" -Dpackaging=jar
+-Dfile=jakarta.activation-api-"$API_VERSION".jar -DgroupId=jakarta.activation \
+-DartifactId=jakarta.activation-api -Dversion="$API_VERSION" -Dpackaging=jar
 
 # TCK parent pom
 mvn org.apache.maven.plugins:maven-install-plugin:3.2.0:install-file \

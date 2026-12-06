@@ -25,26 +25,22 @@
 
     <parent>
         <groupId>jakarta.activation</groupId>
-        <artifactId>jakarta.activation-tck-run</artifactId>
-        <version>2.2.0-SNAPSHOT</version>
+        <artifactId>jakarta.activation-tck-impl</artifactId>
+        <version>${project.version}</version>
     </parent>
 
-    <artifactId>jakarta.activation-tck-run-tests</artifactId>
-
-    <properties>
-        <angus.activation.version>2.1.0-M1</angus.activation.version>
-    </properties>
+    <artifactId>jakarta.activation-tck-impl-tests</artifactId>
 
     <dependencies>
         <dependency>
-            <groupId>jakarta.activation</groupId>
-            <artifactId>jakarta.activation-tck-tests</artifactId>
+            <groupId>\${activation-impl.groupId}</groupId>
+            <artifactId>\${activation-impl.artifactId}</artifactId>
+            <version>\${activation-impl.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>org.eclipse.angus</groupId>
-            <artifactId>angus-activation</artifactId>
-            <version>${angus.activation.version}</version>
+            <groupId>jakarta.activation</groupId>
+            <artifactId>jakarta.activation-tck-tests</artifactId>
             <scope>test</scope>
         </dependency>
     </dependencies>
@@ -68,11 +64,6 @@
                     <dependenciesToScan>
                         <dependency>jakarta.activation:jakarta.activation-tck-tests</dependency>
                     </dependenciesToScan>
-                    <trimStackTrace>false</trimStackTrace>
-                    <failIfNoTests>true</failIfNoTests>
-                    <workingDirectory>${project.build.directory}/test-out</workingDirectory>
-                    <forkCount>1</forkCount>
-                    <reuseForks>false</reuseForks>
                 </configuration>
                 <executions>
                     <execution>
@@ -83,23 +74,33 @@
                             </excludes>
                         </configuration>
                     </execution>
-                    <execution>
-                        <id>activation-module-path</id>
-                        <goals>
-                            <goal>test</goal>
-                        </goals>
-                        <configuration>
-                            <includes>
-                                <include>**/UnnamedModule_Test.java</include>
-                            </includes>
-                            <argLine>--module-path "${jakarta.activation:jakarta.activation-api:jar}" --add-modules jakarta.activation</argLine>
-                            <classpathDependencyExcludes>
-                                <classpathDependencyExclude>jakarta.activation:jakarta.activation-api</classpathDependencyExclude>
-                            </classpathDependencyExcludes>
-                        </configuration>
-                    </execution>
                 </executions>
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <profile>
+            <id>jpms</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>default-test</id>
+                                <configuration>
+                                    <argLine>--module-path "${jakarta.activation:jakarta.activation-api:jar}" --add-modules jakarta.activation</argLine>
+                                    <excludes>
+                                        <exclude>NonExisting</exclude>
+                                    </excludes>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
