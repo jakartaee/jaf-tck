@@ -29,7 +29,8 @@ against a Jakarta Activation compatible implementation such as
 ## Build Requirements
 
 - [Apache Maven](https://maven.apache.org/) **3.9.0 or newer**
-- Java Development Kit **17+**
+- Java Development Kit **21+** to build
+- Java Development Kit **17+** to run
 
 ## Build
 
