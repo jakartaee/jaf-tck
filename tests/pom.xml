@@ -29,6 +29,7 @@
     </parent>
 
     <artifactId>jakarta.activation-tck-tests</artifactId>
+    <name>Jakarta Activation TCK Tests</name>
 
     <dependencies>
         <dependency>

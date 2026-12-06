@@ -28,5 +28,6 @@
     </parent>
 
     <artifactId>jakarta.activation-tck-common</artifactId>
+    <name>Jakarta Activation TCK Common Library</name>
 
 </project>
