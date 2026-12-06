@@ -51,7 +51,6 @@ and `<M2_HOME>/bin`
 a. `activation-impl.groupId` property is set to the Maven Group Id of the CI to test.
 b. `activation-impl.artifactId` property is set to the Maven Artifact Id of the CI to test.
 c. `activation-impl.version` property is set to the Maven Version of the CI to test.
-d. `jimage.dir` property is set to extract the Java SE {SEversion}+ modules for running the signature tests.
 
 3. Set the below jars to the classpath
 a. JAR file for the {TechnologyShortName} {TechnologyVersion} API. +
@@ -100,17 +99,7 @@ depending on which test suite to run.
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-api</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-engine</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>jakarta.tck</groupId>
-            <artifactId>sigtest-maven-plugin</artifactId>
+            <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -140,7 +129,6 @@ and `<M2_HOME>/bin`
 a. `activation-api.groupId` property is set to the Maven Group Id of the VI to test.
 b. `activation-api.artifactId` property is set to the Maven Artifact Id of the VI to test.
 c. `activation-api.version` property is set to the Maven Version of the VI to test.
-d. `jimage.dir` property is set to extract the Java SE {SEversion}+ modules for running the signature tests.
 
 3. Set the below jars to the classpath
 a. JAR file for the {TechnologyShortName} {TechnologyVersion} CI. +
@@ -183,17 +171,7 @@ depending on which test suite to run.
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-api</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-engine</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>jakarta.tck</groupId>
-            <artifactId>sigtest-maven-plugin</artifactId>
+            <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>

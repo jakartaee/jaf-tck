@@ -164,7 +164,7 @@
                         <TechnologyCIURL>${tck.ci.url}</TechnologyCIURL>
                         <TechnologyCIVersion>${tck.ci.version}</TechnologyCIVersion>
                         <TechnologyVersion>${tck.majorVersion}.${tck.minorVersion}</TechnologyVersion>
-                        <TechnologyVIVersion>${activation.version}</TechnologyVIVersion>
+                        <TechnologyVIVersion>${activation-api.version}</TechnologyVIVersion>
                         <TechnologyTCKHomeEnv>ACTIVATION_TCK_HOME</TechnologyTCKHomeEnv>
                         <TechnologyTCKVersion>${project.version}</TechnologyTCKVersion>
                         <SEversion>${maven.compiler.release}</SEversion>

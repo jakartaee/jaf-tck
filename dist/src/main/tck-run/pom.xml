@@ -24,7 +24,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>jakarta.activation</groupId>
-    <artifactId>jakarta.activation-tck-run</artifactId>
+    <artifactId>jakarta.activation-tck-impl</artifactId>
     <version>2.2.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
@@ -34,25 +34,32 @@
     </modules>
 
     <properties>
+
+        <!-- Vendor Implementation (VI) -->
+        <activation-api.groupId>jakarta.activation</activation-api.groupId>
+        <activation-api.artifactId>jakarta.activation-api</activation-api.artifactId>
+        <activation-api.version>${activation-api.version}</activation-api.version>
+
+        <!-- Compatible Implementation (CI) -->
+        <activation-impl.groupId>org.eclipse.angus</activation-impl.groupId>
+        <activation-impl.artifactId>angus-activation</activation-impl.artifactId>
+        <activation-impl.version>${tck.ci.version}</activation-impl.version>
+
+        <!-- TCK -->
+        <jakarta.activation-tck.version>${project.version}</jakarta.activation-tck.version>
+
+        <!-- project properties -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.release>17</maven.compiler.release>
-        <maven.compiler.testRelease>${maven.compiler.release}</maven.compiler.testRelease>
-        <activation-tck.version>2.2.0-SNAPSHOT</activation-tck.version>
-        <activation.version>2.2.0-M2</activation.version>
-        <junit-api.version>6.1.3</junit-api.version>
     </properties>
 
     <dependencyManagement>
         <dependencies>
             <dependency>
                 <groupId>jakarta.activation</groupId>
-                <artifactId>jakarta.activation-api</artifactId>
-                <version>${activation.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>jakarta.activation</groupId>
-                <artifactId>jakarta.activation-tck-tests</artifactId>
-                <version>${activation-tck.version}</version>
+                <artifactId>jakarta.activation-tck</artifactId>
+                <version>\${jakarta.activation-tck.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
             </dependency>
             <dependency>
                 <groupId>org.junit</groupId>
@@ -66,8 +73,10 @@
 
     <dependencies>
         <dependency>
-            <groupId>jakarta.activation</groupId>
-            <artifactId>jakarta.activation-api</artifactId>
+            <groupId>\${activation-api.groupId}</groupId>
+            <artifactId>\${activation-api.artifactId}</artifactId>
+            <version>\${activation-api.version}</version>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
@@ -88,6 +97,13 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-surefire-plugin</artifactId>
                     <version>3.6.1</version>
+                    <configuration>
+                        <trimStackTrace>false</trimStackTrace>
+                        <failIfNoTests>true</failIfNoTests>
+                        <workingDirectory>\${project.build.directory}/test-out</workingDirectory>
+                        <forkCount>1</forkCount>
+                        <reuseForks>false</reuseForks>
+                    </configuration>
                 </plugin>
             </plugins>
         </pluginManagement>

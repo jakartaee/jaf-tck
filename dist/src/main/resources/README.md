@@ -40,7 +40,7 @@ The Jakarta Activation, Version ${tck.majorVersion}.${tck.minorVersion} Technolo
 The test suite contains the following:
 
 - 1 signature test
-- 130 API tests
+- 129 API tests
 - 2 pluggability tests
 
 ---
