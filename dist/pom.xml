@@ -21,90 +21,115 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>org.eclipse.ee4j</groupId>
-        <artifactId>project</artifactId>
-        <version>2.0.6</version>
-        <relativePath/>
+        <groupId>jakarta.activation</groupId>
+        <artifactId>jakarta.activation-tck</artifactId>
+        <version>2.2.0-SNAPSHOT</version>
     </parent>
     <groupId>jakarta.activation-tck</groupId>
-    <artifactId>jakarta.activation-tck-userguide</artifactId>
+    <artifactId>jakarta.activation-dist</artifactId>
     <packaging>pom</packaging>
-    <version>2.2.0-SNAPSHOT</version>
-    <name>Jakarta Activation TCK User's Guide</name>
-    <description>Eclipse Foundation Technology Compatibility Kit User's Guide for Jakarta Activation Framework 2.2 for Jakarta EE, Release 2.2</description>
+    <name>Jakarta Activation TCK Distribution</name>
 
     <properties>
-        <site.output.dir>${project.build.directory}/staging</site.output.dir>
         <maven.site.skip>true</maven.site.skip>
-        <asciidoctor.maven.plugin.version>3.2.0</asciidoctor.maven.plugin.version>
-        <asciidoctorj.version>3.0.1</asciidoctorj.version>
-        <asciidoctorj.pdf.version>2.3.28</asciidoctorj.pdf.version>
-        <jruby.version>10.1.3.0</jruby.version>
         <guide.name>user-guide</guide.name>
         <!-- status: DRAFT, BETA, etc., or blank for final -->
         <status>DRAFT</status>
         <maven.build.timestamp.format>MMMM dd, yyyy</maven.build.timestamp.format>
         <revisiondate>${maven.build.timestamp}</revisiondate>
+
+
+        <tck.ci.name>Angus Activation</tck.ci.name>
+        <tck.ci.url>https://projects.eclipse.org/projects/ee4j.angus</tck.ci.url>
+        <tck.ci.version>2.1.0-M1</tck.ci.version>
+        <tck.spec.url>https://jakarta.ee/specifications/activation/${tck.majorVersion}.${tck.minorVersion}/</tck.spec.url>
     </properties>
 
+    <dependencies>
+        <dependency>
+            <groupId>jakarta.activation</groupId>
+            <artifactId>jakarta.activation-api</artifactId>
+            <type>jar</type>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.activation</groupId>
+            <artifactId>jakarta.activation-tck</artifactId>
+            <version>${project.version}</version>
+            <type>pom</type>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.activation</groupId>
+            <artifactId>jakarta.activation-tck-common</artifactId>
+            <version>${project.version}</version>
+            <type>jar</type>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.activation</groupId>
+            <artifactId>jakarta.activation-tck-common</artifactId>
+            <version>${project.version}</version>
+            <type>pom</type>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.activation</groupId>
+            <artifactId>jakarta.activation-tck-common</artifactId>
+            <version>${project.version}</version>
+            <classifier>sources</classifier>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.activation</groupId>
+            <artifactId>jakarta.activation-tck-tests</artifactId>
+            <version>${project.version}</version>
+            <type>jar</type>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.activation</groupId>
+            <artifactId>jakarta.activation-tck-tests</artifactId>
+            <version>${project.version}</version>
+            <type>pom</type>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.activation</groupId>
+            <artifactId>jakarta.activation-tck-tests</artifactId>
+            <version>${project.version}</version>
+            <classifier>sources</classifier>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.activation</groupId>
+            <artifactId>jakarta.activation-tck-tests-pluggability</artifactId>
+            <version>${project.version}</version>
+            <type>jar</type>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.activation</groupId>
+            <artifactId>jakarta.activation-tck-tests-pluggability</artifactId>
+            <version>${project.version}</version>
+            <type>pom</type>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.activation</groupId>
+            <artifactId>jakarta.activation-tck-tests-pluggability</artifactId>
+            <version>${project.version}</version>
+            <classifier>sources</classifier>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+
     <build>
-
-        <defaultGoal>package</defaultGoal>
-
-        <pluginManagement>
-            <plugins>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-enforcer-plugin</artifactId>
-                    <version>3.7.0</version>
-                </plugin>
-                <plugin>
-                    <groupId>org.asciidoctor</groupId>
-                    <artifactId>asciidoctor-maven-plugin</artifactId>
-                    <version>${asciidoctor.maven.plugin.version}</version>
-                    <dependencies>
-                        <dependency>
-                            <groupId>org.jruby</groupId>
-                            <artifactId>jruby-complete</artifactId>
-                            <version>${jruby.version}</version>
-                        </dependency>
-                        <dependency>
-                            <groupId>org.asciidoctor</groupId>
-                            <artifactId>asciidoctorj</artifactId>
-                            <version>${asciidoctorj.version}</version>
-                        </dependency>
-                        <dependency>
-                            <groupId>org.asciidoctor</groupId>
-                            <artifactId>asciidoctorj-pdf</artifactId>
-                            <version>${asciidoctorj.pdf.version}</version>
-                        </dependency>
-                    </dependencies>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-assembly-plugin</artifactId>
-                    <version>3.8.0</version>
-                </plugin>
-            </plugins>
-        </pluginManagement>
-
         <plugins>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-enforcer-plugin</artifactId>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
                 <executions>
                     <execution>
-                        <id>enforce-versions</id>
+                        <id>parse-version</id>
                         <goals>
-                            <goal>enforce</goal>
+                            <goal>parse-version</goal>
                         </goals>
+                        <phase>validate</phase>
                         <configuration>
-                            <rules>
-                                <requireJavaVersion>
-                                    <version>[11,)</version>
-                                    <message>You need JDK 11 or higher</message>
-                                </requireJavaVersion>
-                            </rules>
+                            <propertyPrefix>tck</propertyPrefix>
                         </configuration>
                     </execution>
                 </executions>
@@ -130,24 +155,24 @@
                         <source-highlighter>coderay</source-highlighter>
                         <status>${status}</status>
                         <toclevels>3</toclevels>
-                        <SpecificationURL>https://jakarta.ee/specifications/activation/2.2/</SpecificationURL>
+                        <SpecificationURL>${tck.spec.url}</SpecificationURL>
                         <SpecificationInquiryList>mailto:activation-dev@eclipse.org[activation-dev@eclipse.org]</SpecificationInquiryList>
                         <TechnologyFullName>Jakarta Activation</TechnologyFullName>
                         <TechnologyShortName>Activation</TechnologyShortName>
                         <LegacyAcronym>JAF</LegacyAcronym>
-                        <TechnologyCI>Eclipse Angus - Angus Activation</TechnologyCI>
-                        <TechnologyCIURL>https://projects.eclipse.org/projects/ee4j.angus</TechnologyCIURL>
-                        <TechnologyCIVersion>2.1.0-M1</TechnologyCIVersion>
-                        <TechnologyVersion>2.2</TechnologyVersion>
-                        <TechnologyVIVersion>2.2.0</TechnologyVIVersion>
+                        <TechnologyCI>${tck.ci.name}</TechnologyCI>
+                        <TechnologyCIURL>${tck.ci.url}</TechnologyCIURL>
+                        <TechnologyCIVersion>${tck.ci.version}</TechnologyCIVersion>
+                        <TechnologyVersion>${tck.majorVersion}.${tck.minorVersion}</TechnologyVersion>
+                        <TechnologyVIVersion>${activation.version}</TechnologyVIVersion>
                         <TechnologyTCKHomeEnv>ACTIVATION_TCK_HOME</TechnologyTCKHomeEnv>
                         <TechnologyTCKVersion>${project.version}</TechnologyTCKVersion>
-                        <SEversion>17</SEversion>
+                        <SEversion>${maven.compiler.release}</SEversion>
                         <MavenVersion>3.9.0</MavenVersion>
-                        <JunitVersion>6.1.3</JunitVersion>
-                        <SigTestVersion>2.7.0</SigTestVersion>
+                        <JunitVersion>${junit-api.version}</JunitVersion>
+                        <SigTestVersion>${sigtest.version}</SigTestVersion>
                         <excludeListFileName>docs/TCK_Excludes.md</excludeListFileName>
-                        <TCKPackageName>jakarta-activation-tck-2.2.0.zip</TCKPackageName>
+                        <TCKPackageName>jakarta-activation-tck-${project.version}.zip</TCKPackageName>
                         <sigTestExample>ee.jakarta.tck.activation.sigtest.SignatureTest</sigTestExample>
                         <singleTestExample>ee.jakarta.tck.activation.ActivationDataFlavor.normalizeMimeType_Test</singleTestExample>
                         <subsetTestDirectoryExample>ee.jakarta.tck.activation.CommandMap.*</subsetTestDirectoryExample>
@@ -198,16 +223,15 @@
                     </execution>
                 </executions>
             </plugin>
-
-            <!--
-                This is the rule that builds the zip file for download.
-            -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-assembly-plugin</artifactId>
-                <inherited>false</inherited>
+                <configuration>
+                    <escapeString>\</escapeString>
+                </configuration>
                 <executions>
                     <execution>
+                        <id>distribution-epl</id>
                         <phase>package</phase>
                         <goals>
                             <goal>single</goal>
@@ -219,10 +243,46 @@
                             </descriptors>
                         </configuration>
                     </execution>
+                    <execution>
+                        <id>distribution-eftl</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+                        <configuration>
+                            <appendAssemblyId>true</appendAssemblyId>
+                            <descriptors>
+                                <descriptor>src/main/assembly/assembly-eftl.xml</descriptor>
+                            </descriptors>
+                            <attach>false</attach>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>stage</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>unpack</goal>
+                        </goals>
+                        <configuration>
+                            <artifactItems>
+                                <artifactItem>
+                                    <groupId>${project.groupId}</groupId>
+                                    <artifactId>${project.artifactId}</artifactId>
+                                    <version>${project.version}</version>
+                                    <type>zip</type>
+                                    <outputDirectory>${project.build.directory}/stage</outputDirectory>
+                                </artifactItem>
+                            </artifactItems>
+                        </configuration>
+                    </execution>
                 </executions>
             </plugin>
         </plugins>
-
     </build>
-
 </project>
