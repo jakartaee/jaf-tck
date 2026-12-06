@@ -29,6 +29,6 @@
     </parent>
 
     <artifactId>jakarta.activation-tck-tests-pluggability</artifactId>
-    <packaging>jar</packaging>
+    <name>Jakarta Activation TCK Tests (Pluggability)</name>
 
 </project>

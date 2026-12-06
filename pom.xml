@@ -61,7 +61,7 @@
         <maven.compiler.testRelease>${maven.compiler.release}</maven.compiler.testRelease>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <activation-api.version>2.2.0-M2</activation-api.version>
+        <activation-api.version>2.2.0-M3</activation-api.version>
         <junit-api.version>6.1.3</junit-api.version>
         <sigtest.version>2.7</sigtest.version>
 
